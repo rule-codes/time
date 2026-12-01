@@ -1,0 +1,10 @@
+description: "Calendar and timeline value types for Swift."
+topics:
+  - primitives
+  - time
+  - calendar
+  - duration
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
