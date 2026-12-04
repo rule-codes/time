@@ -1,14 +1,16 @@
+public import Cardinal
+
 extension Time.Second {
 
     public struct Millisecond {
 
         public let value: Int
 
-        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Second.Millisecond.Error) {
-            guard value >= 0 && value <= 999 else {
+        public init(_ value: Cardinal) throws(Time.Second.Millisecond.Error) {
+            guard value <= 999 else {
                 throw Error.invalidMillisecond(Int(clamping: value))
             }
-            self.value = Int(value)
+            self.value = Int(bitPattern: value)
         }
     }
 }
@@ -16,8 +18,8 @@ extension Time.Second {
 extension Time.Second.Millisecond {
 
     @_spi(Internal)
-    public init<Value: BinaryInteger>(unchecked value: Value) {
-        self.value = Int(value)
+    public init(unchecked value: Cardinal) {
+        self.value = Int(bitPattern: value)
     }
 }
 

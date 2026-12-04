@@ -8,3 +8,14 @@ extension Time.Conversion.Seconds {
     public static var hour: Int { Time.Conversion.constant(Time.Hour.self) }
     public static var day: Int { Time.Conversion.constant(Time.Day.self) }
 }
+
+extension Time.Conversion {
+    @available(*, deprecated, renamed: "Seconds.minute")
+    public static var secondsPerMinute: Int { Seconds.minute }
+
+    @available(*, deprecated, renamed: "Seconds.hour")
+    public static var secondsPerHour: Int { Seconds.hour }
+
+    @available(*, deprecated, renamed: "Seconds.day")
+    public static var secondsPerDay: Int { Seconds.day }
+}

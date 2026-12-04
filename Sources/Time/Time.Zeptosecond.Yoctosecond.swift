@@ -1,14 +1,16 @@
+public import Cardinal
+
 extension Time.Zeptosecond {
 
     public struct Yoctosecond {
 
         public let value: Int
 
-        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Zeptosecond.Yoctosecond.Error) {
-            guard value >= 0 && value <= 999 else {
+        public init(_ value: Cardinal) throws(Time.Zeptosecond.Yoctosecond.Error) {
+            guard value <= 999 else {
                 throw Error.invalidYoctosecond(Int(clamping: value))
             }
-            self.value = Int(value)
+            self.value = Int(bitPattern: value)
         }
     }
 }
@@ -16,8 +18,8 @@ extension Time.Zeptosecond {
 extension Time.Zeptosecond.Yoctosecond {
 
     @_spi(Internal)
-    public init<Value: BinaryInteger>(unchecked value: Value) {
-        self.value = Int(value)
+    public init(unchecked value: Cardinal) {
+        self.value = Int(bitPattern: value)
     }
 }
 

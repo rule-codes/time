@@ -35,6 +35,9 @@ extension Time.Instant {
     /// The nanoseconds past ``seconds``, in `0..<1_000_000_000`.
     public var nanoseconds: Int32 { components.nanoseconds }
 
+    @available(*, deprecated, renamed: "nanoseconds")
+    public var nanosecondFraction: Int32 { nanoseconds }
+
     private var components: (seconds: Int64, nanoseconds: Int32) {
         let nanoseconds = coordinate.offset.attoseconds / 1_000_000_000
         let remainder = nanoseconds % 1_000_000_000
@@ -50,6 +53,9 @@ extension Time.Instant {
     /// The whole seconds since the Unix epoch, rounded down: an instant before the epoch has negative seconds
     /// and a positive ``nanoseconds``.
     public var seconds: Int64 { components.seconds }
+
+    @available(*, deprecated, renamed: "seconds")
+    public var secondsSinceUnixEpoch: Int64 { seconds }
 
     public init(secondsSinceUnixEpoch: Int64) {
         self.coordinate = Time.Coordinate.offset(.seconds(secondsSinceUnixEpoch))

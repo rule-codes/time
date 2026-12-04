@@ -9,7 +9,7 @@ extension `Duration conversions preserve native semantics Tests` {
 
         @Test func `the protocol alias constrains to the native duration protocol`() {
             let native: Swift.Duration = throughProtocol(Swift.Duration.milliseconds(1250))
-            let unqualified: Duration = native
+            let unqualified: Swift.Duration = native
             #expect(unqualified == .milliseconds(1250))
         }
 

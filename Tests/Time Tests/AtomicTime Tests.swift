@@ -8,17 +8,17 @@ enum `AtomicTime Tests` {}
 extension `AtomicTime Tests` {
     @Suite struct `Temporal components preserve their distinct roles` {
         @Test func `every fractional component is preserved`() throws {
-            for value in [0, 1, 123, 999] {
-                #expect(try Time.Second.Millisecond(value).value == value)
-                #expect(try Time.Millisecond.Microsecond(value).value == value)
-                #expect(try Time.Microsecond.Nanosecond(value).value == value)
-                #expect(try Time.Nanosecond.Picosecond(value).value == value)
-                #expect(try Time.Picosecond.Femtosecond(value).value == value)
-                #expect(try Time.Femtosecond.Attosecond(value).value == value)
-                #expect(try Time.Attosecond.Zeptosecond(value).value == value)
-                #expect(try Time.Zeptosecond.Yoctosecond(value).value == value)
+            for value: Cardinal in [0, 1, 123, 999] {
+                #expect(try Time.Second.Millisecond(value).value == Int(bitPattern: value))
+                #expect(try Time.Millisecond.Microsecond(value).value == Int(bitPattern: value))
+                #expect(try Time.Microsecond.Nanosecond(value).value == Int(bitPattern: value))
+                #expect(try Time.Nanosecond.Picosecond(value).value == Int(bitPattern: value))
+                #expect(try Time.Picosecond.Femtosecond(value).value == Int(bitPattern: value))
+                #expect(try Time.Femtosecond.Attosecond(value).value == Int(bitPattern: value))
+                #expect(try Time.Attosecond.Zeptosecond(value).value == Int(bitPattern: value))
+                #expect(try Time.Zeptosecond.Yoctosecond(value).value == Int(bitPattern: value))
             }
-            for value in [-1, 1000] {
+            for value: Cardinal in [1000, 1001] {
                 #expect(throws: Time.Second.Millisecond.Error.self) { try Time.Second.Millisecond(value) }
                 #expect(throws: Time.Millisecond.Microsecond.Error.self) { try Time.Millisecond.Microsecond(value) }
                 #expect(throws: Time.Microsecond.Nanosecond.Error.self) { try Time.Microsecond.Nanosecond(value) }
@@ -49,7 +49,7 @@ extension `AtomicTime Tests` {
         @Test func `Instant translation preserves epoch displacements and fractional coordinates`() throws {
             let origin = try Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 999_999_999)
             let epoch = Time.Epoch(reference: origin)
-            let displacement = Duration.nanoseconds(2)
+            let displacement = Swift.Duration.nanoseconds(2)
             let instant = epoch.instant(after: displacement)
             #expect(instant.seconds == 0)
             #expect(instant.nanoseconds == 1)
@@ -76,7 +76,7 @@ extension `AtomicTime Tests` {
             #expect(Time.Zone.utc.isUTC)
             #expect(Time.Instant.milliseconds(from: nil) == -1)
             #expect(Time.Instant.milliseconds(from: .seconds(1)) == 1000)
-            #expect(Duration.nanoseconds(500_000_000).in.seconds == 0.5)
+            #expect(Swift.Duration.nanoseconds(500_000_000).in.seconds == 0.5)
         }
     }
 }

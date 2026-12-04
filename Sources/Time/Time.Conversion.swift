@@ -31,9 +31,9 @@ extension Time.Conversion {
         let clock = split.remainder
         return (
             days,
-            Time.Day.Hour(unchecked: clock / Seconds.hour),
-            Time.Hour.Minute(unchecked: (clock % Seconds.hour) / Seconds.minute),
-            Time.Minute.Second(unchecked: clock % Seconds.minute)
+            Time.Day.Hour(unchecked: Cardinal(UInt(clock / Seconds.hour))),
+            Time.Hour.Minute(unchecked: Cardinal(UInt((clock % Seconds.hour) / Seconds.minute))),
+            Time.Minute.Second(unchecked: Cardinal(UInt(clock % Seconds.minute)))
         )
     }
 }

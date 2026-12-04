@@ -1,14 +1,16 @@
+public import Cardinal
+
 extension Time.Femtosecond {
 
     public struct Attosecond {
 
         public let value: Int
 
-        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Femtosecond.Attosecond.Error) {
-            guard value >= 0 && value <= 999 else {
+        public init(_ value: Cardinal) throws(Time.Femtosecond.Attosecond.Error) {
+            guard value <= 999 else {
                 throw Error.invalidAttosecond(Int(clamping: value))
             }
-            self.value = Int(value)
+            self.value = Int(bitPattern: value)
         }
     }
 }
@@ -16,8 +18,8 @@ extension Time.Femtosecond {
 extension Time.Femtosecond.Attosecond {
 
     @_spi(Internal)
-    public init<Value: BinaryInteger>(unchecked value: Value) {
-        self.value = Int(value)
+    public init(unchecked value: Cardinal) {
+        self.value = Int(bitPattern: value)
     }
 }
 

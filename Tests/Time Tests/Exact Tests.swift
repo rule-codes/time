@@ -88,14 +88,14 @@ extension `Exact Tests` {
         @Test func `instant rejects subnanosecond precision rather than truncating`() throws {
             let origin = Time.Instant(secondsSinceUnixEpoch: 0)
             #expect(throws: Time.Instant.Error.precision) {
-                try origin.advanced(exactly: Duration(secondsComponent: 0, attosecondsComponent: 1))
+                try origin.advanced(exactly: Swift.Duration(secondsComponent: 0, attosecondsComponent: 1))
             }
             #expect(throws: Time.Instant.Error.precision) {
                 try origin.advanced(by: Time.Picosecond(1))
             }
             #expect(try origin.advanced(by: Time.Picosecond(1000)).nanoseconds == 1)
             #expect(try origin.advanced(by: Time.Nanosecond(-1)) == Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 999_999_999))
-            let picosecond = Duration.seconds(0.000000000001)
+            let picosecond = Swift.Duration.seconds(0.000000000001)
             #expect(picosecond.attoseconds == 1_000_000)
             #expect(throws: Time.Instant.Error.precision) {
                 try origin.advanced(exactly: picosecond)
@@ -106,11 +106,11 @@ extension `Exact Tests` {
             let origin = Time.Instant(secondsSinceUnixEpoch: 0)
             for attoseconds in [Int128.min, .max] {
                 #expect(throws: Time.Instant.Error.precision) {
-                    try origin.advanced(exactly: Duration(attoseconds: attoseconds))
+                    try origin.advanced(exactly: Swift.Duration(attoseconds: attoseconds))
                 }
                 let exactNanoseconds = attoseconds / 1_000_000_000 * 1_000_000_000
                 #expect(throws: Time.Instant.Error.overflow) {
-                    try origin.advanced(exactly: Duration(attoseconds: exactNanoseconds))
+                    try origin.advanced(exactly: Swift.Duration(attoseconds: exactNanoseconds))
                 }
             }
         }
@@ -165,13 +165,13 @@ extension `Exact Tests` {
         @Test func `timeout millisecond projection saturates without intermediate overflow`() {
             #expect(Time.Instant.milliseconds(from: .seconds(Int64.max)) == CInt.max)
             #expect(Time.Instant.milliseconds(from: .seconds(Int64.min)) == CInt.min)
-            #expect(Time.Instant.milliseconds(from: Duration(attoseconds: .max)) == CInt.max)
-            #expect(Time.Instant.milliseconds(from: Duration(attoseconds: .min)) == CInt.min)
+            #expect(Time.Instant.milliseconds(from: Swift.Duration(attoseconds: .max)) == CInt.max)
+            #expect(Time.Instant.milliseconds(from: Swift.Duration(attoseconds: .min)) == CInt.min)
         }
 
         @Test func `approximate duration projections accept the full native range`() {
-            let maximum = Duration(attoseconds: .max)
-            let minimum = Duration(attoseconds: .min)
+            let maximum = Swift.Duration(attoseconds: .max)
+            let minimum = Swift.Duration(attoseconds: .min)
             #expect(maximum.in.seconds == Double(Int128.max) / 1_000_000_000_000_000_000)
             #expect(minimum.in.seconds == Double(Int128.min) / 1_000_000_000_000_000_000)
             #expect(maximum.in.seconds > Double(Int64.max))

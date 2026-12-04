@@ -8,6 +8,16 @@ extension Time {
     }
 }
 
+extension Time.Epoch {
+    @available(*, deprecated, renamed: "reference")
+    public var referenceDate: Reference { reference }
+
+    @available(*, deprecated, renamed: "init(reference:)")
+    public init(referenceDate: Reference) {
+        self.init(reference: referenceDate)
+    }
+}
+
 extension Time.Epoch: Swift.Sendable where Reference: Swift.Sendable {}
 
 extension Time.Epoch: Swift.Equatable where Reference: Swift.Equatable {}

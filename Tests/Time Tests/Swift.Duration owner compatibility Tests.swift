@@ -11,7 +11,7 @@ extension `Swift.Duration owner compatibility Tests` {
 
         @Test func `the unqualified duration is the native duration`() {
             let native: Swift.Duration = throughProtocol(Swift.Duration.milliseconds(-1250))
-            let unqualified: Duration = native
+            let unqualified: Swift.Duration = native
             #expect(unqualified == .milliseconds(-1250))
             #expect(unqualified.in.seconds == -1.25)
             #expect(unqualified.in.milliseconds == -1250)

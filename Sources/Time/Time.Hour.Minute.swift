@@ -1,14 +1,16 @@
+public import Cardinal
+
 extension Time.Hour {
 
     public struct Minute {
 
         public let value: Int
 
-        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Hour.Minute.Error) {
-            guard value >= 0 && value <= 59 else {
+        public init(_ value: Cardinal) throws(Time.Hour.Minute.Error) {
+            guard value <= 59 else {
                 throw Error.invalidMinute(Int(clamping: value))
             }
-            self.value = Int(value)
+            self.value = Int(bitPattern: value)
         }
     }
 }
@@ -16,8 +18,8 @@ extension Time.Hour {
 extension Time.Hour.Minute {
 
     @_spi(Internal)
-    public init<Value: BinaryInteger>(unchecked value: Value) {
-        self.value = Int(value)
+    public init(unchecked value: Cardinal) {
+        self.value = Int(bitPattern: value)
     }
 }
 
