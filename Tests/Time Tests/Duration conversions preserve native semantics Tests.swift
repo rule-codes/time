@@ -5,13 +5,11 @@ enum `Duration conversions preserve native semantics Tests` {}
 
 extension `Duration conversions preserve native semantics Tests` {
     @Suite struct `Duration conversions preserve native semantics` {
-        private func throughProtocol<D: Time::Duration.`Protocol`>(_ value: D) -> D { value }
+        private func throughProtocol<D: Swift.Duration.`Protocol`>(_ value: D) -> D { value }
 
-        @Test func `the duration alias retains native identity and its protocol constraint`() {
-            let value: Time::Duration = .milliseconds(1250)
-            let native: Swift.Duration = throughProtocol(value)
+        @Test func `the protocol alias constrains to the native duration protocol`() {
+            let native: Swift.Duration = throughProtocol(Swift.Duration.milliseconds(1250))
             let unqualified: Duration = native
-            #expect(ObjectIdentifier(Time::Duration.self) == ObjectIdentifier(Swift.Duration.self))
             #expect(unqualified == .milliseconds(1250))
         }
 
@@ -37,20 +35,20 @@ extension `Duration conversions preserve native semantics Tests` {
             microseconds: Double,
             nanoseconds: Double
         ) {
-            #expect(duration.inSeconds == seconds)
-            #expect(duration.inMilliseconds == milliseconds)
-            #expect(duration.inMicroseconds == microseconds)
-            #expect(duration.inNanoseconds == nanoseconds)
+            #expect(duration.in.seconds == seconds)
+            #expect(duration.in.milliseconds == milliseconds)
+            #expect(duration.in.microseconds == microseconds)
+            #expect(duration.in.nanoseconds == nanoseconds)
         }
 
         @Test(arguments: [Int128(1), -1])
         func `one attosecond retains its sign below nanosecond precision`(attoseconds: Int128) {
             let duration = Swift.Duration(attoseconds: attoseconds)
             let sign = attoseconds > 0 ? 1.0 : -1.0
-            #expect(duration.inSeconds == sign * 1e-18)
-            #expect(duration.inMilliseconds == sign * 1e-15)
-            #expect(duration.inMicroseconds == sign * 1e-12)
-            #expect(duration.inNanoseconds == sign * 1e-9)
+            #expect(duration.in.seconds == sign * 1e-18)
+            #expect(duration.in.milliseconds == sign * 1e-15)
+            #expect(duration.in.microseconds == sign * 1e-12)
+            #expect(duration.in.nanoseconds == sign * 1e-9)
         }
 
         @Test(arguments: [
@@ -71,10 +69,10 @@ extension `Duration conversions preserve native semantics Tests` {
             nanoseconds: UInt64
         ) {
             let duration = Swift.Duration(attoseconds: attoseconds)
-            #expect(duration.inSeconds.bitPattern == seconds)
-            #expect(duration.inMilliseconds.bitPattern == milliseconds)
-            #expect(duration.inMicroseconds.bitPattern == microseconds)
-            #expect(duration.inNanoseconds.bitPattern == nanoseconds)
+            #expect(duration.in.seconds.bitPattern == seconds)
+            #expect(duration.in.milliseconds.bitPattern == milliseconds)
+            #expect(duration.in.microseconds.bitPattern == microseconds)
+            #expect(duration.in.nanoseconds.bitPattern == nanoseconds)
         }
     }
 }

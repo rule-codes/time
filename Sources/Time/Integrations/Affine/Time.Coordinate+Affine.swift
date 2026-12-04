@@ -14,7 +14,7 @@
                 translating: { (point, duration) throws(Time.Instant.Error) in
                     let result = point.offset.attoseconds.addingReportingOverflow(duration.attoseconds)
                     guard !result.overflow else { throw .overflow }
-                    return Self(offset: .init(attoseconds: result.partialValue))
+                    return .offset(.init(attoseconds: result.partialValue))
                 },
                 displacement: { (start, end) throws(Time.Instant.Error) in
                     let result = end.offset.attoseconds.subtractingReportingOverflow(start.offset.attoseconds)

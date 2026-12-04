@@ -12,9 +12,7 @@ extension Time {
             guard nanosecondFraction >= 0 && nanosecondFraction < 1_000_000_000 else {
                 throw .nanosecondOutOfRange(nanosecondFraction)
             }
-            self.coordinate = Time.Coordinate(
-                offset: .seconds(secondsSinceUnixEpoch) + .nanoseconds(nanosecondFraction)
-            )
+            self.coordinate = Time.Coordinate.offset(.seconds(secondsSinceUnixEpoch) + .nanoseconds(nanosecondFraction))
         }
 
         private init(coordinate: Time.Coordinate) throws(Time.Instant.Error) {
@@ -31,10 +29,11 @@ extension Time {
 
 extension Time.Instant {
     public var position: Coordinate::Coordinate<1, Int64> {
-        Coordinate::Coordinate(rawValue: secondsSinceUnixEpoch)
+        Coordinate::Coordinate(rawValue: seconds)
     }
 
-    public var nanosecondFraction: Int32 { components.nanoseconds }
+    /// The nanoseconds past ``seconds``, in `0..<1_000_000_000`.
+    public var nanoseconds: Int32 { components.nanoseconds }
 
     private var components: (seconds: Int64, nanoseconds: Int32) {
         let nanoseconds = coordinate.offset.attoseconds / 1_000_000_000
@@ -48,10 +47,12 @@ extension Time.Instant {
 }
 
 extension Time.Instant {
-    public var secondsSinceUnixEpoch: Int64 { components.seconds }
+    /// The whole seconds since the Unix epoch, rounded down: an instant before the epoch has negative seconds
+    /// and a positive ``nanoseconds``.
+    public var seconds: Int64 { components.seconds }
 
     public init(secondsSinceUnixEpoch: Int64) {
-        self.coordinate = Time.Coordinate(offset: .seconds(secondsSinceUnixEpoch))
+        self.coordinate = Time.Coordinate.offset(.seconds(secondsSinceUnixEpoch))
     }
 
     public init(
@@ -60,9 +61,7 @@ extension Time.Instant {
         nanosecondFraction: Int32
     ) {
         precondition((0..<1_000_000_000).contains(nanosecondFraction))
-        self.coordinate = Time.Coordinate(
-            offset: .seconds(secondsSinceUnixEpoch) + .nanoseconds(nanosecondFraction)
-        )
+        self.coordinate = Time.Coordinate.offset(.seconds(secondsSinceUnixEpoch) + .nanoseconds(nanosecondFraction))
     }
 
     public static func < (lhs: Self, rhs: Self) -> Bool {
@@ -100,7 +99,7 @@ extension Time.Instant {
         guard duration.attoseconds % 1_000_000_000 == 0 else { throw .precision }
         let result = coordinate.offset.attoseconds.addingReportingOverflow(duration.attoseconds)
         guard !result.overflow else { throw .overflow }
-        return try Self(coordinate: Time.Coordinate(offset: .init(attoseconds: result.partialValue)))
+        return try Self(coordinate: Time.Coordinate.offset(.init(attoseconds: result.partialValue)))
     }
 
     public func duration(exactlyTo other: Self) throws(Time.Instant.Error) -> Swift.Duration {
@@ -119,7 +118,7 @@ extension Time.Instant {
         let result = instant.coordinate.offset.attoseconds.subtractingReportingOverflow(duration.attoseconds)
         precondition(!result.overflow, "Instant subtraction requires a representable coordinate")
         do {
-            return try Self(coordinate: Time.Coordinate(offset: .init(attoseconds: result.partialValue)))
+            return try Self(coordinate: Time.Coordinate.offset(.init(attoseconds: result.partialValue)))
         } catch {
             preconditionFailure("Instant subtraction requires a representable coordinate")
         }

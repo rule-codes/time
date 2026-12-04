@@ -4,11 +4,11 @@ extension Time.Microsecond {
 
         public let value: Int
 
-        public init(_ value: Int) throws(Time.Microsecond.Nanosecond.Error) {
-            guard (0...999).contains(value) else {
-                throw Error.invalidNanosecond(value)
+        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Microsecond.Nanosecond.Error) {
+            guard value >= 0 && value <= 999 else {
+                throw Error.invalidNanosecond(Int(clamping: value))
             }
-            self.value = value
+            self.value = Int(value)
         }
     }
 }
@@ -16,8 +16,8 @@ extension Time.Microsecond {
 extension Time.Microsecond.Nanosecond {
 
     @_spi(Internal)
-    public init(unchecked value: Int) {
-        self.value = value
+    public init<Value: BinaryInteger>(unchecked value: Value) {
+        self.value = Int(value)
     }
 }
 

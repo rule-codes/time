@@ -21,7 +21,7 @@ extension Time.Zone.Rule {
         ambiguous: Policy,
         skipped: Policy
     ) throws(Time.Instant.Error) -> Time.Instant {
-        let day = Swift.Duration.seconds(Time.Conversion.secondsPerDay)
+        let day = Swift.Duration.seconds(Time.Conversion.Seconds.day)
         let before = offset(at: try local.advanced(exactly: .zero - day))
         let after = offset(at: try local.advanced(exactly: day))
         let first = try local.advanced(exactly: .zero - Self.duration(of: before))

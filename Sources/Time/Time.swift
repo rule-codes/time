@@ -1,15 +1,18 @@
+internal import Cardinal
 public import Coordinate
 public import Tagged
 
 public enum Time {}
 
 extension Time {
-    public static func totalNanoseconds(
+    /// The nanoseconds since the start of the second of a time of day, from its sub-second components.
+    public static func nanoseconds(
         millisecond: Time.Second.Millisecond,
         microsecond: Time.Millisecond.Microsecond,
         nanosecond: Time.Microsecond.Nanosecond
-    ) -> Int {
-        millisecond.value * 1_000_000 + microsecond.value * 1_000 + nanosecond.value
+    ) -> Time.Count<Time.Nanosecond> {
+        let nanoseconds = millisecond.value * 1_000_000 + microsecond.value * 1_000 + nanosecond.value
+        return Time.Nanosecond.count(Cardinal(UInt(nanoseconds)))
     }
 }
 

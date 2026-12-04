@@ -165,7 +165,7 @@ extension `Time conversion Tests` {
                 minute: try Time.Hour.Minute(59),
                 second: try Time.Minute.Second(59)
             )
-            #expect(last == Time.Conversion.secondsPerDay - 1)
+            #expect(Int(bitPattern: last) == Time.Conversion.Seconds.day - 1)
         }
     }
 }

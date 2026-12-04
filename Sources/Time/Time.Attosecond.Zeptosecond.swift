@@ -4,11 +4,11 @@ extension Time.Attosecond {
 
         public let value: Int
 
-        public init(_ value: Int) throws(Time.Attosecond.Zeptosecond.Error) {
-            guard (0...999).contains(value) else {
-                throw Error.invalidZeptosecond(value)
+        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Attosecond.Zeptosecond.Error) {
+            guard value >= 0 && value <= 999 else {
+                throw Error.invalidZeptosecond(Int(clamping: value))
             }
-            self.value = value
+            self.value = Int(value)
         }
     }
 }
@@ -16,8 +16,8 @@ extension Time.Attosecond {
 extension Time.Attosecond.Zeptosecond {
 
     @_spi(Internal)
-    public init(unchecked value: Int) {
-        self.value = value
+    public init<Value: BinaryInteger>(unchecked value: Value) {
+        self.value = Int(value)
     }
 }
 

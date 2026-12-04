@@ -19,10 +19,6 @@ extension Time {
 }
 
 extension Time.Unit {
-    public typealias Quantity = Time.Quantity<Self>
-    public typealias Count = Time.Count<Self>
-    public typealias Offset = Time.Offset<Self>
-
     public init(_ value: Int128) { self.init(Rational(value)) }
 
     public static var zero: Self { Self(Rational.zero) }
@@ -41,12 +37,12 @@ extension Time.Unit {
         Self(lhs.value.subtracting(rhs.value))
     }
 
-    public static func count(_ value: Cardinal) -> Count {
-        Count(value)
+    public static func count(_ value: Cardinal) -> Time.Count<Self> {
+        Time.Count<Self>(value)
     }
 
-    public static func offset(_ value: Difference) -> Offset {
-        Offset(value)
+    public static func offset(_ value: Difference) -> Time.Offset<Self> {
+        Time.Offset<Self>(value)
     }
 }
 
@@ -113,15 +109,3 @@ extension Time.Conversion {
 extension Time.Unit {
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
 }
-
-#if !hasFeature(Embedded)
-    extension Time.Unit {
-        public init(from decoder: any Decoder) throws {
-            self.init(try Rational(from: decoder))
-        }
-
-        public func encode(to encoder: any Encoder) throws {
-            try value.encode(to: encoder)
-        }
-    }
-#endif

@@ -4,11 +4,11 @@ extension Time.Day {
 
         public let value: Int
 
-        public init(_ value: Int) throws(Time.Day.Hour.Error) {
-            guard (0...23).contains(value) else {
-                throw Error.invalidHour(value)
+        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Day.Hour.Error) {
+            guard value >= 0 && value <= 23 else {
+                throw Error.invalidHour(Int(clamping: value))
             }
-            self.value = value
+            self.value = Int(value)
         }
     }
 }
@@ -16,8 +16,8 @@ extension Time.Day {
 extension Time.Day.Hour {
 
     @_spi(Internal)
-    public init(unchecked value: Int) {
-        self.value = value
+    public init<Value: BinaryInteger>(unchecked value: Value) {
+        self.value = Int(value)
     }
 }
 

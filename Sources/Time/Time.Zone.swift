@@ -6,9 +6,9 @@ internal import Tagged
 
 extension Time {
     public struct Zone {
-        public let offset: Time.Second.Offset
+        public let offset: Time.Offset<Time.Second>
 
-        public init(offset: Time.Second.Offset) {
+        public init(offset: Time.Offset<Time.Second>) {
             self.offset = offset
         }
     }
@@ -24,15 +24,22 @@ extension Time.Zone: Swift.CustomStringConvertible {}
 #endif
 
 extension Time.Zone {
-    public init(by displacement: Time.Second.Offset) {
+    public init(by displacement: Time.Offset<Time.Second>) {
         self.init(offset: displacement)
     }
 
-    public init(hours: Int, minutes: Int = 0) throws(Difference.Error) {
+    public init<Hours: BinaryInteger, Minutes: BinaryInteger>(
+        hours: Hours,
+        minutes: Minutes
+    ) throws(Difference.Error) {
         self = try Self.hours(hours, minutes: minutes)
     }
 
-    public init(seconds: Int) {
+    public init<Hours: BinaryInteger>(hours: Hours) throws(Difference.Error) {
+        self = try Self.hours(hours)
+    }
+
+    public init<Seconds: BinaryInteger>(seconds: Seconds) {
         self = Self.seconds(seconds)
     }
 }
@@ -54,17 +61,31 @@ extension Time.Zone {
         Self(offset: Time.Second.offset(seconds))
     }
 
-    public static func seconds(_ seconds: Int) -> Self {
-        .seconds(Difference(seconds))
+    /// The zone `seconds` east of UTC. A count of seconds that `Difference` cannot hold traps.
+    public static func seconds<Seconds: BinaryInteger>(_ seconds: Seconds) -> Self {
+        guard let magnitude = UInt(exactly: seconds.magnitude) else {
+            preconditionFailure("A zone offset in seconds fits in a Difference")
+        }
+        return .seconds(
+            Difference(
+                polarity: seconds < 0 ? .negative : .positive,
+                magnitude: Difference.Magnitude(Cardinal(magnitude))
+            )
+        )
     }
 
-    public static func hours(
-        _ hours: Int,
-        minutes: Int = 0
+    public static func hours<Hours: BinaryInteger>(_ hours: Hours) throws(Difference.Error) -> Self {
+        try .hours(hours, minutes: 0 as Int)
+    }
+
+    public static func hours<Hours: BinaryInteger, Minutes: BinaryInteger>(
+        _ hours: Hours,
+        minutes: Minutes
     ) throws(Difference.Error) -> Self {
+        guard let hours = Int64(exactly: hours), let minutes = Int64(exactly: minutes) else { throw .overflow }
         let value =
-            Int128(hours) * Int128(Time.Conversion.secondsPerHour)
-            + (hours < 0 ? -1 : 1) * Int128(minutes) * Int128(Time.Conversion.secondsPerMinute)
+            Int128(hours) * Int128(Time.Conversion.Seconds.hour)
+            + (hours < 0 ? -1 : 1) * Int128(minutes) * Int128(Time.Conversion.Seconds.minute)
         guard let magnitude = UInt(exactly: value.magnitude) else { throw .overflow }
         return .seconds(
             Difference(
@@ -78,25 +99,25 @@ extension Time.Zone {
 
     public var hours: Int {
         let value = offset.underlying
-        let magnitude = value.magnitude.value.rawValue / UInt(Time.Conversion.secondsPerHour)
+        let magnitude = value.magnitude.value.rawValue / UInt(Time.Conversion.Seconds.hour)
         return value.polarity == .negative ? -Int(magnitude) : Int(magnitude)
     }
 
     public var minutes: Int {
         Int(
-            offset.underlying.magnitude.value.rawValue % UInt(Time.Conversion.secondsPerHour)
-                / UInt(Time.Conversion.secondsPerMinute)
+            offset.underlying.magnitude.value.rawValue % UInt(Time.Conversion.Seconds.hour)
+                / UInt(Time.Conversion.Seconds.minute)
         )
     }
 
     public var description: String {
         let value = offset.underlying
         let magnitude = value.magnitude.value.rawValue
-        let hours = magnitude / UInt(Time.Conversion.secondsPerHour)
+        let hours = magnitude / UInt(Time.Conversion.Seconds.hour)
         let minutes =
-            magnitude % UInt(Time.Conversion.secondsPerHour)
-            / UInt(Time.Conversion.secondsPerMinute)
-        let seconds = magnitude % UInt(Time.Conversion.secondsPerMinute)
+            magnitude % UInt(Time.Conversion.Seconds.hour)
+            / UInt(Time.Conversion.Seconds.minute)
+        let seconds = magnitude % UInt(Time.Conversion.Seconds.minute)
         func padded(_ value: UInt) -> String { value < 10 ? "0\(value)" : "\(value)" }
         let sign = value.polarity == .negative ? "-" : "+"
         let base = "\(sign)\(padded(hours)):\(padded(minutes))"

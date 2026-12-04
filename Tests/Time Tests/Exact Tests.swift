@@ -64,8 +64,8 @@ extension `Exact Tests` {
         func `clock decomposition preserves negative carry at every bound`(seconds: Int) {
             let parts = Time.Conversion.components(fromSeconds: seconds)
             let remainder = Time.Conversion.seconds(hour: parts.hour, minute: parts.minute, second: parts.second)
-            #expect(Int128(parts.days) * Int128(Time.Conversion.secondsPerDay) + Int128(remainder) == Int128(seconds))
-            #expect((0..<Time.Conversion.secondsPerDay).contains(remainder))
+            #expect(Int128(parts.days) * Int128(Time.Conversion.Seconds.day) + Int128(Int(bitPattern: remainder)) == Int128(seconds))
+            #expect((0..<Time.Conversion.Seconds.day).contains(Int(bitPattern: remainder)))
         }
 
         @Test func `instant preserves the complete endpoint displacement`() throws {
@@ -93,7 +93,7 @@ extension `Exact Tests` {
             #expect(throws: Time.Instant.Error.precision) {
                 try origin.advanced(by: Time.Picosecond(1))
             }
-            #expect(try origin.advanced(by: Time.Picosecond(1000)).nanosecondFraction == 1)
+            #expect(try origin.advanced(by: Time.Picosecond(1000)).nanoseconds == 1)
             #expect(try origin.advanced(by: Time.Nanosecond(-1)) == Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 999_999_999))
             let picosecond = Duration.seconds(0.000000000001)
             #expect(picosecond.attoseconds == 1_000_000)
@@ -155,10 +155,10 @@ extension `Exact Tests` {
 
         @Test func `epoch converts exact tagged displacements`() throws {
             let origin = try Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 999_999_999)
-            let epoch = Time.Epoch(referenceDate: origin)
+            let epoch = Time.Epoch(reference: origin)
             let next = try epoch.instant(after: Time.Nanosecond(2))
-            #expect(next.secondsSinceUnixEpoch == 0)
-            #expect(next.nanosecondFraction == 1)
+            #expect(next.seconds == 0)
+            #expect(next.nanoseconds == 1)
             #expect(epoch.displacement(to: next) == Time.Nanosecond(2))
         }
 
@@ -172,10 +172,10 @@ extension `Exact Tests` {
         @Test func `approximate duration projections accept the full native range`() {
             let maximum = Duration(attoseconds: .max)
             let minimum = Duration(attoseconds: .min)
-            #expect(maximum.inSeconds == Double(Int128.max) / 1_000_000_000_000_000_000)
-            #expect(minimum.inSeconds == Double(Int128.min) / 1_000_000_000_000_000_000)
-            #expect(maximum.inSeconds > Double(Int64.max))
-            #expect(minimum.inSeconds < Double(Int64.min))
+            #expect(maximum.in.seconds == Double(Int128.max) / 1_000_000_000_000_000_000)
+            #expect(minimum.in.seconds == Double(Int128.min) / 1_000_000_000_000_000_000)
+            #expect(maximum.in.seconds > Double(Int64.max))
+            #expect(minimum.in.seconds < Double(Int64.min))
         }
     }
 }

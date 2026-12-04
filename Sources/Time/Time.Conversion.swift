@@ -1,41 +1,47 @@
+internal import Cardinal
 internal import Division
 import Ratio
+public import Tagged
 
 extension Time {
     public enum Conversion {}
 }
 
 extension Time.Conversion {
-    public static var secondsPerMinute: Int { constant(Time.Minute.self) }
-    public static var minutesPerHour: Int { secondsPerHour / secondsPerMinute }
-    public static var hoursPerDay: Int { secondsPerDay / secondsPerHour }
-    public static var secondsPerHour: Int { constant(Time.Hour.self) }
-    public static var secondsPerDay: Int { constant(Time.Day.self) }
-
-    public static func seconds(hour: Time.Day.Hour, minute: Time.Hour.Minute, second: Time.Minute.Second) -> Int {
-        hour.value * secondsPerHour + minute.value * secondsPerMinute + second.value
+    /// The seconds since midnight of a time of day.
+    public static func seconds(
+        hour: Time.Day.Hour,
+        minute: Time.Hour.Minute,
+        second: Time.Minute.Second
+    ) -> Time.Count<Time.Second> {
+        let seconds = hour.value * Seconds.hour + minute.value * Seconds.minute + second.value
+        return Time.Second.count(Cardinal(UInt(seconds)))
     }
 
-    public static func components(
-        fromSeconds seconds: Int
+    public static func components<Value: BinaryInteger>(
+        fromSeconds seconds: Value
     ) -> (
         days: Int, hour: Time.Day.Hour, minute: Time.Hour.Minute, second: Time.Minute.Second
     ) {
         let split: (quotient: Int, remainder: Int)
-        do { split = try Division.euclidean(seconds, by: secondsPerDay) } catch { preconditionFailure("Uniform-day division has a positive, representable divisor") }
+        do { split = try Division.euclidean(Int(seconds), by: Seconds.day) } catch {
+            preconditionFailure("Uniform-day division has a positive, representable divisor")
+        }
         let days = split.quotient
         let clock = split.remainder
         return (
             days,
-            Time.Day.Hour(unchecked: clock / secondsPerHour),
-            Time.Hour.Minute(unchecked: (clock % secondsPerHour) / secondsPerMinute),
-            Time.Minute.Second(unchecked: clock % secondsPerMinute)
+            Time.Day.Hour(unchecked: clock / Seconds.hour),
+            Time.Hour.Minute(unchecked: (clock % Seconds.hour) / Seconds.minute),
+            Time.Minute.Second(unchecked: clock % Seconds.minute)
         )
     }
 }
 
 extension Time.Conversion {
-    private static func constant<Unit: Time.Unit>(_ unit: Unit.Type) -> Int {
-        do { return Int(try unit.seconds.applying(to: 1 as Int128)) } catch { preconditionFailure("Integral clock-unit scales are representable") }
+    internal static func constant<Unit: Time.Unit>(_ unit: Unit.Type) -> Int {
+        do { return Int(try unit.seconds.applying(to: 1 as Int128)) } catch {
+            preconditionFailure("Integral clock-unit scales are representable")
+        }
     }
 }

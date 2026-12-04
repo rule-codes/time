@@ -1,9 +1,9 @@
 extension Time {
     public struct Epoch<Reference> {
-        public let referenceDate: Reference
+        public let reference: Reference
 
-        public init(referenceDate: Reference) {
-            self.referenceDate = referenceDate
+        public init(reference: Reference) {
+            self.reference = reference
         }
     }
 }
@@ -15,12 +15,12 @@ extension Time.Epoch: Swift.Equatable where Reference: Swift.Equatable {}
 extension Time.Epoch: Swift.Hashable where Reference: Swift.Hashable {}
 
 extension Time.Epoch where Reference == Time.Instant {
-    public func instant(after duration: Duration) -> Time.Instant {
-        referenceDate + duration
+    public func instant(after duration: Swift.Duration) -> Time.Instant {
+        reference + duration
     }
 
-    public func duration(to instant: Time.Instant) -> Duration {
-        instant - referenceDate
+    public func duration(to instant: Time.Instant) -> Swift.Duration {
+        instant - reference
     }
 }
 
@@ -28,14 +28,14 @@ extension Time.Epoch where Reference == Time.Instant {
     public func instant<Unit: Time.Unit>(
         after quantity: Time.Quantity<Unit>
     ) throws(Time.Instant.Error) -> Time.Instant {
-        try referenceDate.advanced(by: quantity)
+        try reference.advanced(by: quantity)
     }
 
-    public func instant(exactlyAfter duration: Duration) throws(Time.Instant.Error) -> Time.Instant {
-        try referenceDate.advanced(exactly: duration)
+    public func instant(exactlyAfter duration: Swift.Duration) throws(Time.Instant.Error) -> Time.Instant {
+        try reference.advanced(exactly: duration)
     }
 
     public func displacement(to instant: Time.Instant) -> Time.Nanosecond {
-        referenceDate.displacement(to: instant)
+        reference.displacement(to: instant)
     }
 }

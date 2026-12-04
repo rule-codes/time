@@ -4,11 +4,11 @@ extension Time.Femtosecond {
 
         public let value: Int
 
-        public init(_ value: Int) throws(Time.Femtosecond.Attosecond.Error) {
-            guard (0...999).contains(value) else {
-                throw Error.invalidAttosecond(value)
+        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Femtosecond.Attosecond.Error) {
+            guard value >= 0 && value <= 999 else {
+                throw Error.invalidAttosecond(Int(clamping: value))
             }
-            self.value = value
+            self.value = Int(value)
         }
     }
 }
@@ -16,8 +16,8 @@ extension Time.Femtosecond {
 extension Time.Femtosecond.Attosecond {
 
     @_spi(Internal)
-    public init(unchecked value: Int) {
-        self.value = value
+    public init<Value: BinaryInteger>(unchecked value: Value) {
+        self.value = Int(value)
     }
 }
 
@@ -40,7 +40,3 @@ extension Time.Femtosecond.Attosecond: Swift.Equatable {}
 extension Time.Femtosecond.Attosecond: Swift.Hashable {}
 
 extension Time.Femtosecond.Attosecond: Swift.Comparable {}
-
-#if !hasFeature(Embedded)
-    extension Time.Femtosecond: Swift.Codable {}
-#endif

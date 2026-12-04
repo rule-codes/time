@@ -34,7 +34,7 @@
 
             @Test func `Minimum coordinate can translate across the full range in representable steps`() throws {
                 let relation = Time.Coordinate.temporal
-                let minimum = Time.Coordinate(offset: .init(attoseconds: .min))
+                let minimum = Time.Coordinate.offset(.init(attoseconds: .min))
                 let before = try relation.translated(minimum, by: .init(attoseconds: .max))
                 #expect(before.offset.attoseconds == -1)
                 #expect(try relation.translated(before, by: .init(attoseconds: 1)) == .reference)
@@ -42,8 +42,8 @@
 
             @Test func `Arithmetic overflow is reported explicitly`() {
                 let relation = Time.Coordinate.temporal
-                let minimum = Time.Coordinate(offset: .init(attoseconds: .min))
-                let maximum = Time.Coordinate(offset: .init(attoseconds: .max))
+                let minimum = Time.Coordinate.offset(.init(attoseconds: .min))
+                let maximum = Time.Coordinate.offset(.init(attoseconds: .max))
                 #expect(throws: Time.Instant.Error.overflow) {
                     try relation.translated(maximum, by: .init(attoseconds: 1))
                 }

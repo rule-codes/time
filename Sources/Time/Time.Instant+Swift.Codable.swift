@@ -20,8 +20,8 @@
 
         public func encode(to encoder: any Encoder) throws {
             var values = encoder.container(keyedBy: CodingKeys.self)
-            try values.encode(secondsSinceUnixEpoch, forKey: .secondsSinceUnixEpoch)
-            try values.encode(nanosecondFraction, forKey: .nanosecondFraction)
+            try values.encode(seconds, forKey: .secondsSinceUnixEpoch)
+            try values.encode(nanoseconds, forKey: .nanosecondFraction)
         }
     }
 #endif

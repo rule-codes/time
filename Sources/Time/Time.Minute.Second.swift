@@ -4,11 +4,11 @@ extension Time.Minute {
 
         public let value: Int
 
-        public init(_ value: Int) throws(Time.Minute.Second.Error) {
-            guard (0...59).contains(value) else {
-                throw Error.invalidSecond(value)
+        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Minute.Second.Error) {
+            guard value >= 0 && value <= 59 else {
+                throw Error.invalidSecond(Int(clamping: value))
             }
-            self.value = value
+            self.value = Int(value)
         }
     }
 }
@@ -16,8 +16,8 @@ extension Time.Minute {
 extension Time.Minute.Second {
 
     @_spi(Internal)
-    public init(unchecked value: Int) {
-        self.value = value
+    public init<Value: BinaryInteger>(unchecked value: Value) {
+        self.value = Int(value)
     }
 }
 

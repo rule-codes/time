@@ -42,40 +42,41 @@ extension `AtomicTime Tests` {
                 minute: components.minute,
                 second: components.second
             )
-            #expect(components.days * Time.Conversion.secondsPerDay + clock == seconds)
-            #expect((0..<Time.Conversion.secondsPerDay).contains(clock))
+            #expect(components.days * Time.Conversion.Seconds.day + Int(bitPattern: clock) == seconds)
+            #expect((0..<Time.Conversion.Seconds.day).contains(Int(bitPattern: clock)))
         }
 
         @Test func `Instant translation preserves epoch displacements and fractional coordinates`() throws {
             let origin = try Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 999_999_999)
-            let epoch = Time.Epoch(referenceDate: origin)
+            let epoch = Time.Epoch(reference: origin)
             let displacement = Duration.nanoseconds(2)
             let instant = epoch.instant(after: displacement)
-            #expect(instant.secondsSinceUnixEpoch == 0)
-            #expect(instant.nanosecondFraction == 1)
+            #expect(instant.seconds == 0)
+            #expect(instant.nanoseconds == 1)
             #expect(epoch.duration(to: instant) == displacement)
             #expect(instant - displacement == origin)
             #expect(origin.advanced(by: displacement) == instant)
             #expect(origin + .zero == origin)
             #expect(
-                try Time.totalNanoseconds(
+                try Time.nanoseconds(
                     millisecond: .init(123),
                     microsecond: .init(456),
                     nanosecond: .init(789)
-                ) == 123_456_789
+                ) == Time.Nanosecond.count(123_456_789)
             )
         }
 
         @Test func `offsets have no calendar dependency`() throws {
             let offset = try Time.Zone.hours(-5, minutes: 30)
-            #expect(try offset.offset.underlying.intValue() == -19_800)
+            #expect(offset == .seconds(-19_800))
+            #expect(offset.offset.underlying == -19_800)
             #expect(offset.description == "-05:30")
             #expect(offset.hours == -5)
             #expect(offset.minutes == 30)
             #expect(Time.Zone.utc.isUTC)
             #expect(Time.Instant.milliseconds(from: nil) == -1)
             #expect(Time.Instant.milliseconds(from: .seconds(1)) == 1000)
-            #expect(Duration.nanoseconds(500_000_000).inSeconds == 0.5)
+            #expect(Duration.nanoseconds(500_000_000).in.seconds == 0.5)
         }
     }
 }

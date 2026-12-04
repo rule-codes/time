@@ -17,11 +17,11 @@ private actor EpochReceiver {
         self.epoch = epoch
     }
 
-    func value() -> Int? { epoch?.referenceDate.value }
+    func value() -> Int? { epoch?.reference.value }
 }
 
 private func makeLocalEpoch() -> sending Time.Epoch<LocalReference> {
-    Time.Epoch(referenceDate: LocalReference(42))
+    Time.Epoch(reference: LocalReference(42))
 }
 
 private func requireSendable<T: Sendable>(_ value: T) {}
@@ -32,20 +32,20 @@ extension `EpochIsolation Tests` {
     @Suite struct `Epochs retain their reference ownership` {
         @Test func `local construction does not require transfer or conformances`() {
             let reference = LocalReference(1)
-            let epoch = Time.Epoch(referenceDate: reference)
+            let epoch = Time.Epoch(reference: reference)
             reference.value = 2
-            #expect(epoch.referenceDate === reference)
-            #expect(epoch.referenceDate.value == 2)
+            #expect(epoch.reference === reference)
+            #expect(epoch.reference.value == 2)
         }
 
         @Test func `equality is independent of hashability`() {
-            let a = Time.Epoch(referenceDate: EqualityOnly(value: 1))
-            let b = Time.Epoch(referenceDate: EqualityOnly(value: 1))
+            let a = Time.Epoch(reference: EqualityOnly(value: 1))
+            let b = Time.Epoch(reference: EqualityOnly(value: 1))
             #expect(a == b)
         }
 
         @Test func `conditional conformances remain available`() {
-            let epoch = Time.Epoch(referenceDate: Time.Instant(secondsSinceUnixEpoch: 0))
+            let epoch = Time.Epoch(reference: Time.Instant(secondsSinceUnixEpoch: 0))
             requireSendable(epoch)
             #expect(Set([epoch, epoch]).count == 1)
         }

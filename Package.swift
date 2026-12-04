@@ -14,7 +14,6 @@ let package = Package(
     products: [
         .library(name: "Time", targets: ["Time"]),
         .library(name: "Time Foundation Integration", targets: ["Time Foundation Integration"]),
-        .library(name: "Time Test Support", targets: ["Time Test Support"]),
     ],
     traits: [
         .trait(name: "Affine", description: "Affine integration")
@@ -68,13 +67,6 @@ let package = Package(
             ],
             path: "Sources/Time Foundation Integration"
         ),
-        .target(
-            name: "Time Test Support",
-            dependencies: [
-                .target(name: "Time")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Time Tests",
             dependencies: [
@@ -88,7 +80,6 @@ let package = Package(
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Ratio", package: "ratio"),
                 .product(name: "Tagged", package: "tagged"),
-                .target(name: "Time Test Support"),
                 .target(name: "Time Foundation Integration"),
             ],
             path: "Tests/Time Tests"

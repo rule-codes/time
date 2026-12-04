@@ -12,23 +12,23 @@ extension `Time.Instant+Foundation.Date Tests` {
         @Test
         func `the Unix epoch maps to the reference date`() throws {
             let instant = try Time.Instant(Foundation.Date(timeIntervalSince1970: 0))
-            #expect(instant.secondsSinceUnixEpoch == 0)
-            #expect(instant.nanosecondFraction == 0)
+            #expect(instant.seconds == 0)
+            #expect(instant.nanoseconds == 0)
             #expect(Foundation.Date(Time.Instant(secondsSinceUnixEpoch: 0)) == Foundation.Date(timeIntervalSince1970: 0))
         }
 
         @Test
         func `a positive fractional date keeps its nanoseconds`() throws {
             let instant = try Time.Instant(Foundation.Date(timeIntervalSince1970: 1_700_000_000.25))
-            #expect(instant.secondsSinceUnixEpoch == 1_700_000_000)
-            #expect(instant.nanosecondFraction == 250_000_000)
+            #expect(instant.seconds == 1_700_000_000)
+            #expect(instant.nanoseconds == 250_000_000)
         }
 
         @Test
         func `a negative fractional date floors its seconds`() throws {
             let instant = try Time.Instant(Foundation.Date(timeIntervalSince1970: -1.5))
-            #expect(instant.secondsSinceUnixEpoch == -2)
-            #expect(instant.nanosecondFraction == 500_000_000)
+            #expect(instant.seconds == -2)
+            #expect(instant.nanoseconds == 500_000_000)
         }
 
         @Test

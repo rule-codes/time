@@ -4,11 +4,11 @@ extension Time.Hour {
 
         public let value: Int
 
-        public init(_ value: Int) throws(Time.Hour.Minute.Error) {
-            guard (0...59).contains(value) else {
-                throw Error.invalidMinute(value)
+        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Hour.Minute.Error) {
+            guard value >= 0 && value <= 59 else {
+                throw Error.invalidMinute(Int(clamping: value))
             }
-            self.value = value
+            self.value = Int(value)
         }
     }
 }
@@ -16,8 +16,8 @@ extension Time.Hour {
 extension Time.Hour.Minute {
 
     @_spi(Internal)
-    public init(unchecked value: Int) {
-        self.value = value
+    public init<Value: BinaryInteger>(unchecked value: Value) {
+        self.value = Int(value)
     }
 }
 

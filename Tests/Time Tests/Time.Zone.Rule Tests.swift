@@ -4,7 +4,7 @@ import Time
 private let transition: Int64 = 1_000_000
 
 private func rule(from before: Int, to after: Int) -> Time.Zone.Rule {
-    Time.Zone.Rule { instant in .seconds(instant.secondsSinceUnixEpoch < transition ? before : after) }
+    Time.Zone.Rule { instant in .seconds(instant.seconds < transition ? before : after) }
 }
 
 private func reading(_ seconds: Int64) -> Time.Instant {
@@ -29,7 +29,7 @@ extension `Time.Zone.Rule Tests` {
             let spring = rule(from: 3_600, to: 7_200)
             let local = reading(seconds)
             let expected = Time.Instant(
-                secondsSinceUnixEpoch: local.secondsSinceUnixEpoch
+                secondsSinceUnixEpoch: local.seconds
                     - Int64(seconds < 3_600 ? 3_600 : 7_200)
             )
             for ambiguous in [Time.Zone.Rule.Policy.earlier, .later] {

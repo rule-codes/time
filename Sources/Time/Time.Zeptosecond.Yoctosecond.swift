@@ -4,11 +4,11 @@ extension Time.Zeptosecond {
 
         public let value: Int
 
-        public init(_ value: Int) throws(Time.Zeptosecond.Yoctosecond.Error) {
-            guard (0...999).contains(value) else {
-                throw Error.invalidYoctosecond(value)
+        public init<Value: BinaryInteger>(_ value: Value) throws(Time.Zeptosecond.Yoctosecond.Error) {
+            guard value >= 0 && value <= 999 else {
+                throw Error.invalidYoctosecond(Int(clamping: value))
             }
-            self.value = value
+            self.value = Int(value)
         }
     }
 }
@@ -16,8 +16,8 @@ extension Time.Zeptosecond {
 extension Time.Zeptosecond.Yoctosecond {
 
     @_spi(Internal)
-    public init(unchecked value: Int) {
-        self.value = value
+    public init<Value: BinaryInteger>(unchecked value: Value) {
+        self.value = Int(value)
     }
 }
 

@@ -3,20 +3,6 @@ extension Swift.Duration {
 }
 
 extension Swift.Duration {
-
-    public var inSeconds: Double {
-        Double(attoseconds) / 1_000_000_000_000_000_000
-    }
-
-    public var inMilliseconds: Double {
-        inSeconds * 1_000
-    }
-
-    public var inMicroseconds: Double {
-        inSeconds * 1_000_000
-    }
-
-    public var inNanoseconds: Double {
-        inSeconds * 1_000_000_000
-    }
+    /// The duration read in a unit of time, as a `Double`: `duration.in.seconds`.
+    public var `in`: Time.Duration.Reading { Time.Duration.Reading(self) }
 }

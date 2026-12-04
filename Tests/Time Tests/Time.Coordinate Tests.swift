@@ -12,12 +12,12 @@ extension `Time.Coordinate Tests` {
             fraction: Int32
         ) throws {
             let instant = try Time.Instant(secondsSinceUnixEpoch: seconds, nanosecondFraction: fraction)
-            let coordinate = Time.Coordinate(offset: .seconds(seconds) + .nanoseconds(fraction))
+            let coordinate = Time.Coordinate.offset(.seconds(seconds) + .nanoseconds(fraction))
             let epoch = Time.Instant(secondsSinceUnixEpoch: 0)
 
-            #expect(instant.secondsSinceUnixEpoch == seconds)
+            #expect(instant.seconds == seconds)
             #expect(instant.position.rawValue == seconds)
-            #expect(instant.nanosecondFraction == fraction)
+            #expect(instant.nanoseconds == fraction)
             #expect(epoch.duration(to: instant) == coordinate.offset)
             #expect(try epoch.advanced(exactly: coordinate.offset) == instant)
             let bytes = try JSONEncoder().encode(instant)
