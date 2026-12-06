@@ -11,12 +11,12 @@
 
         public static var temporal: Affine<Self, Swift.Duration, Time.Instant.Error> {
             .init(
-                translating: { (point, duration) throws(Time.Instant.Error) in
+                translating: { point, duration throws(Time.Instant.Error) in
                     let result = point.offset.attoseconds.addingReportingOverflow(duration.attoseconds)
                     guard !result.overflow else { throw .overflow }
                     return .offset(.init(attoseconds: result.partialValue))
                 },
-                displacement: { (start, end) throws(Time.Instant.Error) in
+                displacement: { start, end throws(Time.Instant.Error) in
                     let result = end.offset.attoseconds.subtractingReportingOverflow(start.offset.attoseconds)
                     guard !result.overflow else { throw .overflow }
                     return Swift.Duration(attoseconds: result.partialValue)
