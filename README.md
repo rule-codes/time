@@ -1,10 +1,10 @@
 # time
 
-Use the `Time` module when you need a wall-clock moment measured from the Unix epoch (`Time.Instant`), an exact amount of elapsed time in a named unit from `Time.Day` down to `Time.Yoctosecond` (any `Time.Unit`, converted with `Time.Conversion`), or a fixed UTC offset and the rule that picks one per instant (`Time.Zone`, `Time.Zone.Rule`). Use `Time Foundation Integration` only at the boundary with `Foundation.Date` and `Foundation.TimeZone`. To read or sleep on a monotonic clock, use swift-clock instead; to turn an instant into a calendar date and wall time, use swift-calendar, which builds on this package.
+Use the `Time` module when you need a wall-clock moment measured from the Unix epoch (`Time.Instant`), an exact amount of elapsed time in a named unit from `Time.Day` down to `Time.Yoctosecond` (any `Time.Unit`, converted with `Time.Conversion`), or a fixed UTC offset and the rule that picks one per instant (`Time.Zone`, `Time.Zone.Rule`). Use `Time Foundation Integration` only at the boundary with `Foundation.Date` and `Foundation.TimeZone`. To read or sleep on a monotonic clock, use clock instead; to turn an instant into a calendar date and wall time, use calendar, which builds on this package.
 
 ## Laws
 
-- `Time.Duration` is the time of physics, a kind of quantity of swift-quantity: an amount is a `Time.Duration.Value<Scalar>` in seconds, made with `Time.Duration.seconds(_:)`, of dimension time to the first power. An exact `Swift.Duration` converts to it, rounded to the nearest the scalar holds.
+- `Time.Duration` is the time of physics, a kind of quantity of quantity: an amount is a `Time.Duration.Value<Scalar>` in seconds, made with `Time.Duration.seconds(_:)`, of dimension time to the first power. An exact `Swift.Duration` converts to it, rounded to the nearest the scalar holds.
 
 - `Time.Instant` has nanosecond resolution and spans exactly the `Int64` range of seconds since the Unix epoch. The seconds are floored and the fraction always lies in `0..<1_000_000_000`, so one nanosecond before the epoch is second `-1` with fraction `999_999_999`. `seconds` and `nanoseconds` read the two parts; `init(secondsSinceUnixEpoch:nanosecondFraction:)` builds an instant from them.
 - Advancing a `Time.Instant` never rounds. A displacement that is not a whole number of nanoseconds throws `.precision`, and leaving the `Int64` seconds range throws `.overflow`. The non-throwing forms (`+`, `-`, `Swift.InstantProtocol`, `Time.Epoch.instant(after:)` with a `Swift.Duration`) trap on the same conditions.
