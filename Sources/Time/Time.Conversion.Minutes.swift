@@ -1,5 +1,4 @@
 extension Time.Conversion {
-    /// The number of minutes in one hour: `Time.Conversion.Minutes.hour` is 60.
     public enum Minutes {}
 }
 

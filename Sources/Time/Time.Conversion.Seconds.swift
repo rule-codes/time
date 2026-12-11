@@ -1,5 +1,4 @@
 extension Time.Conversion {
-    /// The number of seconds in one minute, hour or day: `Time.Conversion.Seconds.day` is 86 400.
     public enum Seconds {}
 }
 

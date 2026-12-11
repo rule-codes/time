@@ -8,7 +8,6 @@ extension Time {
 }
 
 extension Time.Conversion {
-    /// The seconds since midnight of a time of day.
     public static func seconds(
         hour: Time.Day.Hour,
         minute: Time.Hour.Minute,

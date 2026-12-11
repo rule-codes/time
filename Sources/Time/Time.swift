@@ -5,7 +5,6 @@ public import Tagged
 public enum Time {}
 
 extension Time {
-    /// The nanoseconds since the start of the second of a time of day, from its sub-second components.
     public static func nanoseconds(
         millisecond: Time.Second.Millisecond,
         microsecond: Time.Millisecond.Microsecond,

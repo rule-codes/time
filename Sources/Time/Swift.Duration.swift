@@ -3,7 +3,6 @@ extension Swift.Duration {
 }
 
 extension Swift.Duration {
-    /// The duration read in a unit of time, as a `Double`: `duration.in.seconds`.
     public var `in`: Time.Duration.Reading { Time.Duration.Reading(self) }
 
     @available(*, deprecated, renamed: "in.seconds")

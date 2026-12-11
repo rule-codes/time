@@ -1,5 +1,4 @@
 extension Time.Conversion {
-    /// The number of hours in one day: `Time.Conversion.Hours.day` is 24.
     public enum Hours {}
 }
 

@@ -61,7 +61,6 @@ extension Time.Zone {
         Self(offset: Time.Second.offset(seconds))
     }
 
-    /// The zone `seconds` east of UTC. A count of seconds that `Difference` cannot hold traps.
     public static func seconds<Seconds: BinaryInteger>(_ seconds: Seconds) -> Self {
         guard let magnitude = UInt(exactly: seconds.magnitude) else {
             preconditionFailure("A zone offset in seconds fits in a Difference")
@@ -99,20 +98,20 @@ extension Time.Zone {
 
     public var hours: Int {
         let value = offset.underlying
-        let magnitude = value.magnitude.value.rawValue / UInt(Time.Conversion.Seconds.hour)
+        let magnitude = UInt(value.magnitude.value) / UInt(Time.Conversion.Seconds.hour)
         return value.polarity == .negative ? -Int(magnitude) : Int(magnitude)
     }
 
     public var minutes: Int {
         Int(
-            offset.underlying.magnitude.value.rawValue % UInt(Time.Conversion.Seconds.hour)
+            UInt(offset.underlying.magnitude.value) % UInt(Time.Conversion.Seconds.hour)
                 / UInt(Time.Conversion.Seconds.minute)
         )
     }
 
     public var description: String {
         let value = offset.underlying
-        let magnitude = value.magnitude.value.rawValue
+        let magnitude = UInt(value.magnitude.value)
         let hours = magnitude / UInt(Time.Conversion.Seconds.hour)
         let minutes =
             magnitude % UInt(Time.Conversion.Seconds.hour)

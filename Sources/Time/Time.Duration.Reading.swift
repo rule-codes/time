@@ -1,6 +1,4 @@
 extension Time.Duration {
-    /// A `Swift.Duration` read in a unit of time, as a `Double`. Each value divides the exact attoseconds once,
-    /// so it is the `Double` nearest to `attoseconds / 10^18` in that unit.
     public struct Reading {
         public let duration: Swift.Duration
 

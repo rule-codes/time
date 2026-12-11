@@ -42,7 +42,7 @@ extension Time.Zone.Rule {
 
     private static func duration(of zone: Time.Zone) -> Swift.Duration {
         let offset = zone.offset.underlying
-        let magnitude = Int128(offset.magnitude.value.rawValue)
+        let magnitude = Int128(UInt(offset.magnitude.value))
         return .seconds(offset.polarity == .negative ? -magnitude : magnitude)
     }
 }

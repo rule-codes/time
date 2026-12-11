@@ -32,7 +32,6 @@ extension Time.Instant {
         Coordinate::Coordinate(rawValue: seconds)
     }
 
-    /// The nanoseconds past ``seconds``, in `0..<1_000_000_000`.
     public var nanoseconds: Int32 { components.nanoseconds }
 
     @available(*, deprecated, renamed: "nanoseconds")
@@ -50,8 +49,6 @@ extension Time.Instant {
 }
 
 extension Time.Instant {
-    /// The whole seconds since the Unix epoch, rounded down: an instant before the epoch has negative seconds
-    /// and a positive ``nanoseconds``.
     public var seconds: Int64 { components.seconds }
 
     @available(*, deprecated, renamed: "seconds")
