@@ -34,9 +34,6 @@ extension Time.Instant {
 
     public var nanoseconds: Int32 { components.nanoseconds }
 
-    @available(*, deprecated, renamed: "nanoseconds")
-    public var nanosecondFraction: Int32 { nanoseconds }
-
     private var components: (seconds: Int64, nanoseconds: Int32) {
         let nanoseconds = coordinate.offset.attoseconds / 1_000_000_000
         let remainder = nanoseconds % 1_000_000_000
@@ -50,9 +47,6 @@ extension Time.Instant {
 
 extension Time.Instant {
     public var seconds: Int64 { components.seconds }
-
-    @available(*, deprecated, renamed: "seconds")
-    public var secondsSinceUnixEpoch: Int64 { seconds }
 
     public init(secondsSinceUnixEpoch: Int64) {
         self.coordinate = Time.Coordinate.offset(.seconds(secondsSinceUnixEpoch))

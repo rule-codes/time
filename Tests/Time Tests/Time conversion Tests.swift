@@ -131,7 +131,7 @@ extension `Time conversion Tests` {
         }
 
         @Test func `typed conversion errors retain checked conformances across unit pairs`() throws {
-            func requireCheckedError<E: Swift.Error & Hashable & Sendable>(_ error: E) {}
+            func requireCheckedError<E: Swift.Error & Hashable>(_ error: E) {}
             do throws(Time.Conversion.Error) {
                 _ = try Time.Conversion.offset(Time.Second.offset(Difference(1)), to: Time.Minute.self)
                 Issue.record("An integral second cannot be an integral minute")

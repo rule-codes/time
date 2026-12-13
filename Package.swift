@@ -33,14 +33,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/quantity", branch: "main"),
     ],
     targets: [
-        .testTarget(
-            name: "Time Affine Tests",
-            dependencies: [
-                .target(name: "Time"),
-                .product(name: "Affine", package: "affine"),
-            ],
-            path: "Tests/Time Affine Tests"
-        ),
         .target(
             name: "Time",
             dependencies: [
@@ -81,6 +73,7 @@ let package = Package(
                 .product(name: "Ratio", package: "ratio"),
                 .product(name: "Tagged", package: "tagged"),
                 .target(name: "Time Foundation Integration"),
+                .product(name: "Affine", package: "affine"),
             ],
             path: "Tests/Time Tests"
         ),
