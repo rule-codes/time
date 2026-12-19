@@ -5,7 +5,7 @@ enum `Swift.Duration owner compatibility Tests` {}
 
 extension `Swift.Duration owner compatibility Tests` {
     @Suite struct `Duration owner retains compatibility` {
-        private func throughProtocol<D: Swift.Duration.`Protocol`>(
+        private func throughProtocol<D: DurationProtocol>(
             _ value: D
         ) -> D { value }
 

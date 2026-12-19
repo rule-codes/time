@@ -15,11 +15,13 @@ let package = Package(
         .library(name: "Time", targets: ["Time"]),
         .library(name: "Time Dependency", targets: ["Time Dependency"]),
         .library(name: "Time Foundation Integration", targets: ["Time Foundation Integration"]),
+        .library(name: "Time Quantity", targets: ["Time Quantity"]),
         .library(name: "Time Test Support", targets: ["Time Test Support"]),
     ],
     traits: [
         .trait(name: "Affine", description: "Affine integration"),
         .trait(name: "Dependency", description: "Time Dependency: the key `timeZone` of the dependency values, a `Time.Zone.Rule`"),
+        .trait(name: "Quantity", description: "Time Quantity: `Time.Duration` as a kind of quantity, in seconds"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/affine", branch: "main", traits: [.trait(name: "Tagged", condition: .when(traits: ["Affine"]))]),
@@ -51,9 +53,17 @@ let package = Package(
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Ratio", package: "ratio"),
                 .product(name: "Tagged", package: "tagged"),
-                .product(name: "Quantity", package: "quantity"),
             ],
             path: "Sources/Time"
+        ),
+        .target(
+            name: "Time Quantity",
+            dependencies: [
+                .target(name: "Time"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Quantity"])),
+                .product(name: "Quantity", package: "quantity", condition: .when(traits: ["Quantity"])),
+            ],
+            path: "Sources/Time Quantity"
         ),
 
         .target(
@@ -106,6 +116,13 @@ let package = Package(
                 .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependency"])),
             ],
             path: "Tests/Time Dependency Tests"
+        ),
+        .testTarget(
+            name: "Time Quantity Tests",
+            dependencies: [
+                .target(name: "Time Quantity")
+            ],
+            path: "Tests/Time Quantity Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

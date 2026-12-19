@@ -5,7 +5,7 @@ enum `Duration conversions preserve native semantics Tests` {}
 
 extension `Duration conversions preserve native semantics Tests` {
     @Suite struct `Duration conversions preserve native semantics` {
-        private func throughProtocol<D: Swift.Duration.`Protocol`>(_ value: D) -> D { value }
+        private func throughProtocol<D: DurationProtocol>(_ value: D) -> D { value }
 
         @Test func `the protocol alias constrains to the native duration protocol`() {
             let native: Swift.Duration = throughProtocol(Swift.Duration.milliseconds(1250))
