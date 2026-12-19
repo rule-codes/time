@@ -1,28 +1,27 @@
 extension Time.Instant {
     public struct Offset<Epoch: Time.Epoch.`Protocol`, Unit: Time.Unit> {
-        public let value: Int64
+        public let instant: Time.Instant
 
-        public init(_ value: Int64) {
-            self.value = value
+        public init(_ instant: Time.Instant) {
+            self.instant = instant
         }
     }
 }
 
 extension Time.Instant.Offset {
-    public init(_ instant: Time.Instant) throws(Time.Instant.Error) {
-        let displacement = Epoch.displacement(to: instant)
-        let units: Unit
-        do throws(Time.Conversion.Error) {
-            units = try Time.Conversion.quantity(displacement, to: Unit.self)
-        } catch { throw .conversion(error) }
-        guard let value = units.value.floor.exactly(Int64.self) else { throw .overflow }
-        self.init(value)
+    public init(_ value: Int64) throws(Time.Instant.Error) {
+        self.init(try Epoch.instant(after: Unit(Int128(value))))
     }
-}
 
-extension Time.Instant {
-    public init<Epoch, Unit>(_ offset: Time.Instant.Offset<Epoch, Unit>) throws(Time.Instant.Error) {
-        self = try Epoch.instant(after: Unit(Int128(offset.value)))
+    public var value: Int64 {
+        get throws(Time.Instant.Error) {
+            let units: Unit
+            do throws(Time.Conversion.Error) {
+                units = try Time.Conversion.quantity(Epoch.displacement(to: instant), to: Unit.self)
+            } catch { throw .conversion(error) }
+            guard let value = units.value.floor.exactly(Int64.self) else { throw .overflow }
+            return value
+        }
     }
 }
 
@@ -33,5 +32,5 @@ extension Time.Instant.Offset: Swift.Equatable {}
 extension Time.Instant.Offset: Swift.Hashable {}
 
 extension Time.Instant.Offset: Swift.Comparable {
-    public static func < (lhs: Self, rhs: Self) -> Bool { lhs.value < rhs.value }
+    public static func < (lhs: Self, rhs: Self) -> Bool { lhs.instant < rhs.instant }
 }
