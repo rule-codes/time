@@ -7,5 +7,7 @@
         public init(_ zone: Foundation.TimeZone) {
             self.init { instant in .seconds(zone.secondsFromGMT(for: Foundation.Date(instant))) }
         }
+
+        public static var system: Self { Self(Foundation.TimeZone.current) }
     }
 #endif

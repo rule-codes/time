@@ -13,15 +13,18 @@ let package = Package(
     ],
     products: [
         .library(name: "Time", targets: ["Time"]),
+        .library(name: "Time Dependency", targets: ["Time Dependency"]),
         .library(name: "Time Foundation Integration", targets: ["Time Foundation Integration"]),
         .library(name: "Time Test Support", targets: ["Time Test Support"]),
     ],
     traits: [
-        .trait(name: "Affine", description: "Affine integration")
+        .trait(name: "Affine", description: "Affine integration"),
+        .trait(name: "Dependency", description: "Time Dependency: the key `timeZone` of the dependency values, a `Time.Zone.Rule`"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/affine", branch: "main", traits: [.trait(name: "Tagged", condition: .when(traits: ["Affine"]))]),
         .package(url: "https://github.com/rule-codes/addition", branch: "main"),
+        .package(url: "https://github.com/rule-codes/dependency", branch: "main"),
         .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
         .package(url: "https://github.com/rule-codes/polarity", branch: "main"),
         .package(url: "https://github.com/rule-codes/coordinate", branch: "main"),
@@ -61,6 +64,15 @@ let package = Package(
             path: "Sources/Time Foundation Integration"
         ),
         .target(
+            name: "Time Dependency",
+            dependencies: [
+                .target(name: "Time"),
+                .target(name: "Time Foundation Integration"),
+                .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
+            ],
+            path: "Sources/Time Dependency"
+        ),
+        .target(
             name: "Time Test Support",
             dependencies: [
                 .target(name: "Time")
@@ -85,6 +97,15 @@ let package = Package(
                 .product(name: "Affine", package: "affine"),
             ],
             path: "Tests/Time Tests"
+        ),
+        .testTarget(
+            name: "Time Dependency Tests",
+            dependencies: [
+                .target(name: "Time"),
+                .target(name: "Time Dependency"),
+                .product(name: "Dependency Test Support", package: "dependency", condition: .when(traits: ["Dependency"])),
+            ],
+            path: "Tests/Time Dependency Tests"
         ),
     ],
     swiftLanguageModes: [.v6]
