@@ -48,12 +48,11 @@ extension `AtomicTime Tests` {
 
         @Test func `Instant translation preserves epoch displacements and fractional coordinates`() throws {
             let origin = try Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 999_999_999)
-            let epoch = Time.Epoch(reference: origin)
             let displacement = Swift.Duration.nanoseconds(2)
-            let instant = epoch.instant(after: displacement)
+            let instant = origin + displacement
             #expect(instant.seconds == 0)
             #expect(instant.nanoseconds == 1)
-            #expect(epoch.duration(to: instant) == displacement)
+            #expect(Time.Epoch.Unix.duration(to: instant) == .nanoseconds(1))
             #expect(instant - displacement == origin)
             #expect(origin.advanced(by: displacement) == instant)
             #expect(origin + .zero == origin)

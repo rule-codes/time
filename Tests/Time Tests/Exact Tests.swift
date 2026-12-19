@@ -154,12 +154,10 @@ extension `Exact Tests` {
         }
 
         @Test func `epoch converts exact tagged displacements`() throws {
-            let origin = try Time.Instant(secondsSinceUnixEpoch: -1, nanosecondFraction: 999_999_999)
-            let epoch = Time.Epoch(reference: origin)
-            let next = try epoch.instant(after: Time.Nanosecond(2))
-            #expect(next.seconds == 0)
-            #expect(next.nanoseconds == 1)
-            #expect(epoch.displacement(to: next) == Time.Nanosecond(2))
+            let next = try Time.Epoch.NTP.instant(after: Time.Nanosecond(2))
+            #expect(next.seconds == -2_208_988_800)
+            #expect(next.nanoseconds == 2)
+            #expect(Time.Epoch.NTP.displacement(to: next) == Time.Nanosecond(2))
         }
 
         @Test func `timeout millisecond projection saturates without intermediate overflow`() {
