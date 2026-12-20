@@ -77,7 +77,6 @@ let package = Package(
             name: "Time Dependency",
             dependencies: [
                 .target(name: "Time"),
-                .target(name: "Time Foundation Integration"),
                 .product(name: "Dependency", package: "dependency", condition: .when(traits: ["Dependency"])),
             ],
             path: "Sources/Time Dependency"
