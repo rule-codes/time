@@ -3,7 +3,7 @@ extension Time.Conversion {
 }
 
 extension Time.Conversion.Seconds {
-    public static var minute: Int { Time.Conversion.constant(Time.Minute.self) }
-    public static var hour: Int { Time.Conversion.constant(Time.Hour.self) }
-    public static var day: Int { Time.Conversion.constant(Time.Day.self) }
+    public static let minute: Int = Time.Conversion.constant(Time.Minute.self)
+    public static let hour: Int = Time.Conversion.constant(Time.Hour.self)
+    public static let day: Int = Time.Conversion.constant(Time.Day.self)
 }
