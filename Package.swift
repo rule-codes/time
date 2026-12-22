@@ -93,17 +93,14 @@ let package = Package(
             dependencies: [
                 .target(name: "Time"),
                 .target(name: "Time Test Support"),
-                .product(name: "Coordinate", package: "coordinate"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Difference", package: "difference"),
-                .product(name: "Division", package: "division"),
                 .product(name: "Magnitude", package: "magnitude"),
                 .product(name: "Polarity", package: "polarity"),
                 .product(name: "Rational", package: "rational"),
                 .product(name: "Ratio", package: "ratio"),
                 .product(name: "Tagged", package: "tagged"),
                 .target(name: "Time Foundation Integration"),
-                .product(name: "Affine", package: "affine"),
             ],
             path: "Tests/Time Tests"
         ),
