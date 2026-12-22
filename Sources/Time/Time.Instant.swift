@@ -64,8 +64,6 @@ extension Time.Instant {
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.coordinate < rhs.coordinate
     }
-
-    public static func isLessThan(lhs: Self, rhs: Self) -> Bool { lhs < rhs }
 }
 
 extension Time.Instant {

@@ -1,7 +1,7 @@
 internal import Ratio
 
 extension Time.Conversion {
-    public enum Error: Swift.Error, Swift.Hashable, Swift.Sendable {
+    public enum Error: Swift.Error, Swift.Hashable {
         case denominator
         case zeroFactor
         case negativeFactor

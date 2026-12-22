@@ -10,3 +10,5 @@ extension Time.Instant {
 extension Time.Instant.Error: Swift.Equatable {}
 
 extension Time.Instant.Error: Swift.Error {}
+
+extension Time.Instant.Error: Swift.Hashable {}

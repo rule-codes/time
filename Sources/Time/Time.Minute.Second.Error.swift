@@ -9,3 +9,5 @@ extension Time.Minute.Second {
 extension Time.Minute.Second.Error: Swift.Equatable {}
 
 extension Time.Minute.Second.Error: Swift.Error {}
+
+extension Time.Minute.Second.Error: Swift.Hashable {}
