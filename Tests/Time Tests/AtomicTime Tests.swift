@@ -59,8 +59,6 @@ extension `AtomicTime Tests` {
             #expect(offset.hours == -5)
             #expect(offset.minutes == 30)
             #expect(Time.Zone.utc.isUTC)
-            #expect(Time.Instant.milliseconds(from: nil) == -1)
-            #expect(Time.Instant.milliseconds(from: .seconds(1)) == 1000)
             #expect(Swift.Duration.nanoseconds(500_000_000).in.seconds == 0.5)
         }
     }

@@ -63,8 +63,8 @@
             Self.record("Time.Instant.advanced(exactly:)", expected: 0) {
                 do { Benchmark.consume(try Self.instant.advanced(exactly: Self.second)) } catch {}
             }
-            Self.record("Time.Instant.milliseconds(from:)", expected: 0) {
-                Benchmark.consume(Time.Instant.milliseconds(from: Self.second))
+            Self.record("Time.Instant.day", expected: 0) {
+                Benchmark.consume(Self.instant.day)
             }
         }
 

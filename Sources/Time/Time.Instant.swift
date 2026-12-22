@@ -1,4 +1,5 @@
 public import Coordinate
+internal import Division
 internal import Rational
 
 extension Time {
@@ -150,13 +151,18 @@ extension Time.Instant {
     }
 }
 
+extension Time.Instant: Swift.Comparable {}
+
 extension Time.Instant {
-    @inlinable
-    public static func milliseconds(from duration: Swift.Duration?) -> CInt {
-        guard let duration else { return -1 }
-        let ms = duration.attoseconds / 1_000_000_000_000_000
-        return CInt(clamping: ms)
+    public var day: Swift.Range<Time.Instant> {
+        let length = Int64(Time.Conversion.Seconds.day)
+        let split: (quotient: Int64, remainder: Int64)
+        do { split = try Division.euclidean(seconds, by: length) } catch {
+            preconditionFailure("Uniform-day division has a positive, representable divisor")
+        }
+        let start = seconds.subtractingReportingOverflow(split.remainder)
+        let end = start.partialValue.addingReportingOverflow(length)
+        precondition(!start.overflow && !end.overflow, "The day of an instant requires representable bounds")
+        return Time.Instant(secondsSinceUnixEpoch: start.partialValue)..<Time.Instant(secondsSinceUnixEpoch: end.partialValue)
     }
 }
-
-extension Time.Instant: Swift.Comparable {}

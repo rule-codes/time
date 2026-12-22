@@ -160,13 +160,6 @@ extension `Exact Tests` {
             #expect(Time.Epoch.NTP.displacement(to: next) == Time.Nanosecond(2))
         }
 
-        @Test func `timeout millisecond projection saturates without intermediate overflow`() {
-            #expect(Time.Instant.milliseconds(from: .seconds(Int64.max)) == CInt.max)
-            #expect(Time.Instant.milliseconds(from: .seconds(Int64.min)) == CInt.min)
-            #expect(Time.Instant.milliseconds(from: Swift.Duration(attoseconds: .max)) == CInt.max)
-            #expect(Time.Instant.milliseconds(from: Swift.Duration(attoseconds: .min)) == CInt.min)
-        }
-
         @Test func `approximate duration projections accept the full native range`() {
             let maximum = Swift.Duration(attoseconds: .max)
             let minimum = Swift.Duration(attoseconds: .min)
