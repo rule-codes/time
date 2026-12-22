@@ -1,18 +1,107 @@
 # time
 
-Use the `Time` module when you need a wall-clock moment measured from the Unix epoch (`Time.Instant`), an exact amount of elapsed time in a named unit from `Time.Day` down to `Time.Yoctosecond` (any `Time.Unit`, converted with `Time.Conversion`), or a fixed UTC offset and the rule that picks one per instant (`Time.Zone`, `Time.Zone.Rule`). Use `Time Quantity`, with the trait `Quantity`, when you need `Time.Duration` as a kind of quantity. Use `Time Foundation Integration` only at the boundary with `Foundation.Date` and `Foundation.TimeZone`. To read or sleep on a monotonic clock, use clock instead; to turn an instant into a calendar date and wall time, use calendar, which builds on this package.
+Use the Time module when you need a wall-clock moment measured from the Unix epoch (Time.Instant), an exact amount of elapsed time in a named unit from Time.Day down to Time.Yoctosecond (any Time.Unit, converted with Time.Conversion), or a fixed UTC offset and the rule that picks one per instant (Time.Zone, Time.Zone.Rule).
+
+Class: atom.
+
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/time", branch: "main")`
+- `.product(name: "Time", package: "time")`
+- `.product(name: "Time Dependency", package: "time")`
+- `.product(name: "Time Foundation Integration", package: "time")`
+- `.product(name: "Time Quantity", package: "time")`
+- `.product(name: "Time Test Support", package: "time")`
+
+## Products
+
+- `Time` (library)
+- `Time Dependency` (library)
+- `Time Foundation Integration` (library)
+- `Time Quantity` (library)
+- `Time Test Support` (library)
+
+## Traits
+
+- `Affine`
+- `Dependency`
+- `Quantity`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Time
+
+- `Time` (enum)
+- `Time.Attosecond` (struct)
+- `Time.Conversion` (enum)
+- `Time.Conversion.Error` (enum)
+- `Time.Conversion.Hours` (enum)
+- `Time.Conversion.Minutes` (enum)
+- `Time.Conversion.Seconds` (enum)
+- `Time.Coordinate` (typealias)
+- `Time.Count` (typealias)
+- `Time.Day` (struct)
+- `Time.Day.Hour` (struct)
+- `Time.Day.Hour.Error` (enum)
+- `Time.Duration` (enum)
+- `Time.Duration.Reading` (struct)
+- `Time.Epoch` (enum)
+- `Time.Epoch.NTP` (enum)
+- `Time.Epoch.Protocol` (protocol)
+- `Time.Epoch.Unix` (enum)
+- `Time.Epoch.Windows` (enum)
+- `Time.Femtosecond` (struct)
+- `Time.Hour` (struct)
+- `Time.Hour.Minute` (struct)
+- `Time.Hour.Minute.Error` (enum)
+- `Time.Instant` (struct)
+- `Time.Instant.Duration` (typealias)
+- `Time.Instant.Error` (enum)
+- `Time.Instant.Offset` (struct)
+- `Time.Microsecond` (struct)
+- `Time.Microsecond.Nanosecond` (struct)
+- `Time.Microsecond.Nanosecond.Error` (enum)
+- `Time.Millisecond` (struct)
+- `Time.Millisecond.Microsecond` (struct)
+- `Time.Millisecond.Microsecond.Error` (enum)
+- `Time.Minute` (struct)
+- `Time.Minute.Second` (struct)
+- `Time.Minute.Second.Error` (enum)
+- `Time.Nanosecond` (struct)
+- `Time.Offset` (typealias)
+- `Time.Picosecond` (struct)
+- `Time.Quantity` (typealias)
+- `Time.Second` (struct)
+- `Time.Second.Millisecond` (struct)
+- `Time.Second.Millisecond.Error` (enum)
+- `Time.Timezone` (typealias)
+- `Time.Unit` (protocol)
+- `Time.Yoctosecond` (struct)
+- `Time.Zeptosecond` (struct)
+- `Time.Zone` (struct)
+- `Time.Zone.Rule` (struct)
+- `Time.Zone.Rule.Policy` (enum)
+
+### Time_Quantity
+
+- `Time.Duration.Value` (typealias)
+
+### Time_Test_Support
+
+- `Time.Laws` (enum)
 
 ## Laws
 
-- `Time.Duration` is the time of physics. In `Time Quantity` (trait `Quantity`) it is a kind of quantity of quantity: an amount is a `Time.Duration.Value<Scalar>` in seconds, made with `Time.Duration.seconds(_:)`, of dimension time to the first power. An exact `Swift.Duration` converts to it, rounded to the nearest the scalar holds.
-
-- `Time.Instant` has nanosecond resolution and spans exactly the `Int64` range of seconds since the Unix epoch. The seconds are floored and the fraction always lies in `0..<1_000_000_000`, so one nanosecond before the epoch is second `-1` with fraction `999_999_999`. `seconds` and `nanoseconds` read the two parts; `init(secondsSinceUnixEpoch:nanosecondFraction:)` builds an instant from them.
-- Advancing a `Time.Instant` never rounds. A displacement that is not a whole number of nanoseconds throws `.precision`, and leaving the `Int64` seconds range throws `.overflow`. The non-throwing forms (`+`, `-`, `Swift.InstantProtocol`, `Time.Epoch.instant(after:)` with a `Swift.Duration`) trap on the same conditions.
-- `Time.Coordinate` is the attosecond-exact point behind `Time.Instant` and covers the whole `Swift.Duration` range. With the `Affine` trait, `Time.Coordinate.temporal` translates and measures without quantizing, and throws `.overflow` instead of wrapping.
-- Every `Time.Unit` value is an exact rational number of that unit, and quantity conversion is exact in both directions with no bound on magnitude. `Time.Count<Unit>` and `Time.Offset<Unit>` hold fixed-width integers: their conversion throws `.inexact` when the result is not whole and `.overflow` when it does not fit. Every conversion rejects a zero or negative unit scale, even for a zero value.
-- A `Time.Unit` encodes as `{"numerator": "…", "denominator": "…"}` with decimal strings, so values beyond 128 bits round-trip; zero encodes as `0` over `1`, and a zero denominator or a non-finite component fails to decode. A `Time.Instant` encodes its `seconds` and `nanoseconds` under the keys `secondsSinceUnixEpoch` and `nanosecondFraction`, and decoding a fraction outside its range fails.
-- Days are a uniform 86,400 seconds (`Time.Conversion.Seconds.day`). `Time.Conversion.components(fromSeconds:)` divides Euclidean-style, so negative seconds give a negative day count and a clock time inside the day. There are no leap seconds: `Time.Minute.Second` admits only `0...59`, so 23:59:60 is rejected rather than counted as the following midnight.
-- A `Time.Zone` is a whole number of seconds. In `Time.Zone.hours(_:minutes:)` the minutes take the sign of the hours, so a negative offset under one hour is written with zero hours and negative minutes. Its description is `±HH:MM`, with `:SS` only when the seconds are non-zero.
-- `Time.Zone.Rule.instant(local:ambiguous:skipped:)` reads `local` as wall time and finds the transition from the offsets 24 hours on either side, so it assumes at most one transition in that window. A repeated wall time resolves by the `ambiguous` `Time.Zone.Rule.Policy`; a skipped one moves by the gap, and the first skipped second resolved `.later` is the transition instant itself. Because of the probes, wall times within a day of the `Int64` bounds throw `.overflow`. The rule's closure runs on every query and nothing is cached.
-- `Time.Instant.milliseconds(from:)` maps `nil` to `-1` (wait forever), truncates toward zero and saturates at the `CInt` bounds. `duration.in.seconds` (and `.milliseconds`, `.microseconds`, `.nanoseconds`) of a `Swift.Duration` is a `Double` approximation that accepts the full range.
-- Converting a `Foundation.Date` to a `Time.Instant` floors the seconds and rounds the fraction to the nearest nanosecond; a non-finite or out-of-range date throws `.overflow`. The reverse goes through `Double`, so a round trip is exact only to about a microsecond. `Time.Zone.Rule` built from a `Foundation.TimeZone` reads `secondsFromGMT(for:)` at each instant.
+- `Time.Laws.construction(seconds:nanoseconds:)`
+- `Time.Laws.displacement(from:to:)`
+- `Time.Laws.order(_:_:)`
