@@ -10,9 +10,9 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/time", branch: "main")`
 - `.product(name: "Time", package: "time")`
-- `.product(name: "Time Dependency", package: "time")`
+- `.product(name: "Time Dependency", package: "time")`, which needs `traits: ["Dependency"]` on the `.package` line
 - `.product(name: "Time Foundation Integration", package: "time")`
-- `.product(name: "Time Quantity", package: "time")`
+- `.product(name: "Time Quantity", package: "time")`, which needs `traits: ["Quantity"]` on the `.package` line
 - `.product(name: "Time Test Support", package: "time")`
 
 ## Products
