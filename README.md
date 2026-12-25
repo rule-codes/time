@@ -15,6 +15,18 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.product(name: "Time Quantity", package: "time")`, which needs `traits: ["Quantity"]` on the `.package` line
 - `.product(name: "Time Test Support", package: "time")`
 
+SwiftPM knows a package by the last part of its address, so an app that takes this package, directly or through another, and also wants davedelong/time must take davedelong/time as a copy or fork under another name and give its `Time` module an alias with `moduleAliases`.
+
+SwiftPM knows a package by the last part of its address, so an app that takes this package, directly or through another, and also wants dreymonde/Time must take dreymonde/Time as a copy or fork under another name and give its `Time` module an alias with `moduleAliases`.
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
+
 ## Products
 
 - `Time` (library)
@@ -59,6 +71,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Time.Epoch.NTP` (enum)
 - `Time.Epoch.Protocol` (protocol)
 - `Time.Epoch.Unix` (enum)
+- `Time.Epoch.Unix.Seconds` (typealias)
 - `Time.Epoch.Windows` (enum)
 - `Time.Femtosecond` (struct)
 - `Time.Hour` (struct)
