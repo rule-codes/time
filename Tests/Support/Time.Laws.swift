@@ -1,7 +1,6 @@
 public import Time
 
 extension Time {
-    @frozen
     public enum Laws {}
 }
 

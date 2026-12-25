@@ -33,7 +33,7 @@
                 return .utc
             #elseif os(Windows)
                 var seconds = __time64_t(Swift.max(instant.seconds, 86_400))
-                var local = unsafe tm()
+                var local = tm()
                 guard unsafe _localtime64_s(&local, &seconds) == 0 else { return .utc }
                 return .seconds(unsafe _mkgmtime64(&local) - seconds)
             #else
