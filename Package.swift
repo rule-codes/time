@@ -20,7 +20,11 @@ let package = Package(
     ],
     traits: [
         .trait(name: "Affine", description: "Affine integration"),
-        .trait(name: "Dependency", description: "Time Dependency: the key `timeZone` of the dependency values, a `Time.Zone.Rule`"),
+        .trait(
+            name: "Dependency",
+            description:
+                "Time Dependency: the key `timeZone` of the dependency values, a `Time.Zone.Rule`; live it is the system zone (`TZ`, else the zone file), on Windows from 2 January 1970; WASI and Embedded Swift have no system zone and give UTC; tests and previews give UTC"
+        ),
         .trait(name: "Quantity", description: "Time Quantity: `Time.Duration` as a kind of quantity, in seconds"),
     ],
     dependencies: [

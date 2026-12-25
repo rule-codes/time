@@ -120,25 +120,38 @@
             // CEILING: the standard library keeps a keyed coding container in a class box.
             Self.record("Time.Instant.encode(to:)", expected: 1) { do { try Self.instant.encode(to: Sink()) } catch {} }
             Self.record("Time.Instant.init(from:)", expected: 1) { do { Benchmark.consume(try Time.Instant(from: Source())) } catch {} }
-            Self.units(Time.Day.self, "Day")
-            Self.units(Time.Hour.self, "Hour")
-            Self.units(Time.Minute.self, "Minute")
-            Self.units(Time.Second.self, "Second")
-            Self.units(Time.Millisecond.self, "Millisecond")
-            Self.units(Time.Microsecond.self, "Microsecond")
-            Self.units(Time.Nanosecond.self, "Nanosecond")
-            Self.units(Time.Picosecond.self, "Picosecond")
-            Self.units(Time.Femtosecond.self, "Femtosecond")
-            Self.units(Time.Attosecond.self, "Attosecond")
-            Self.units(Time.Zeptosecond.self, "Zeptosecond")
-            Self.units(Time.Yoctosecond.self, "Yoctosecond")
+            Self.record("Time.Day.encode(to:)", expected: 1, Self.encoding(Time.Day(1)))
+            Self.record("Time.Day.init(from:)", expected: 1, Self.decoding(Time.Day.self))
+            Self.record("Time.Hour.encode(to:)", expected: 1, Self.encoding(Time.Hour(1)))
+            Self.record("Time.Hour.init(from:)", expected: 1, Self.decoding(Time.Hour.self))
+            Self.record("Time.Minute.encode(to:)", expected: 1, Self.encoding(Time.Minute(1)))
+            Self.record("Time.Minute.init(from:)", expected: 1, Self.decoding(Time.Minute.self))
+            Self.record("Time.Second.encode(to:)", expected: 1, Self.encoding(Time.Second(1)))
+            Self.record("Time.Second.init(from:)", expected: 1, Self.decoding(Time.Second.self))
+            Self.record("Time.Millisecond.encode(to:)", expected: 1, Self.encoding(Time.Millisecond(1)))
+            Self.record("Time.Millisecond.init(from:)", expected: 1, Self.decoding(Time.Millisecond.self))
+            Self.record("Time.Microsecond.encode(to:)", expected: 1, Self.encoding(Time.Microsecond(1)))
+            Self.record("Time.Microsecond.init(from:)", expected: 1, Self.decoding(Time.Microsecond.self))
+            Self.record("Time.Nanosecond.encode(to:)", expected: 1, Self.encoding(Time.Nanosecond(1)))
+            Self.record("Time.Nanosecond.init(from:)", expected: 1, Self.decoding(Time.Nanosecond.self))
+            Self.record("Time.Picosecond.encode(to:)", expected: 1, Self.encoding(Time.Picosecond(1)))
+            Self.record("Time.Picosecond.init(from:)", expected: 1, Self.decoding(Time.Picosecond.self))
+            Self.record("Time.Femtosecond.encode(to:)", expected: 1, Self.encoding(Time.Femtosecond(1)))
+            Self.record("Time.Femtosecond.init(from:)", expected: 1, Self.decoding(Time.Femtosecond.self))
+            Self.record("Time.Attosecond.encode(to:)", expected: 1, Self.encoding(Time.Attosecond(1)))
+            Self.record("Time.Attosecond.init(from:)", expected: 1, Self.decoding(Time.Attosecond.self))
+            Self.record("Time.Zeptosecond.encode(to:)", expected: 1, Self.encoding(Time.Zeptosecond(1)))
+            Self.record("Time.Zeptosecond.init(from:)", expected: 1, Self.decoding(Time.Zeptosecond.self))
+            Self.record("Time.Yoctosecond.encode(to:)", expected: 1, Self.encoding(Time.Yoctosecond(1)))
+            Self.record("Time.Yoctosecond.init(from:)", expected: 1, Self.decoding(Time.Yoctosecond.self))
         }
 
-        static func units<Unit: Time.Unit & Codable>(_: Unit.Type, _ name: Swift.String) {
-            let value = Unit(1)
-            // CEILING: the standard library keeps a keyed coding container in a class box.
-            Self.record("Time.\(name).encode(to:)", expected: 1) { do { try value.encode(to: Sink()) } catch {} }
-            Self.record("Time.\(name).init(from:)", expected: 1) { do { Benchmark.consume(try Unit(from: Source())) } catch {} }
+        static func encoding(_ value: some Encodable) -> () -> Void {
+            { do { try value.encode(to: Sink()) } catch {} }
+        }
+
+        static func decoding<Value: Decodable>(_: Value.Type) -> () -> Void {
+            { do { Benchmark.consume(try Value(from: Source())) } catch {} }
         }
     }
 #endif
