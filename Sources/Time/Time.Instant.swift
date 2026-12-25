@@ -166,3 +166,18 @@ extension Time.Instant {
         return Time.Instant(secondsSinceUnixEpoch: start.partialValue)..<Time.Instant(secondsSinceUnixEpoch: end.partialValue)
     }
 }
+
+extension Time.Instant {
+    public func floored<Unit: Time.Unit>(to _: Unit.Type) -> Time.Instant {
+        do throws(Time.Instant.Error) {
+            let start: Time.Nanosecond
+            do throws(Time.Conversion.Error) {
+                let elapsed = try Time.Epoch.Unix.displacement(to: self).converted(to: Unit.self)
+                start = try Unit(Rational(elapsed.value.floor)).converted(to: Time.Nanosecond.self)
+            } catch { throw .conversion(error) }
+            return try Time.Epoch.Unix.instant(after: start)
+        } catch {
+            preconditionFailure("The unit boundary before an instant requires a representable instant")
+        }
+    }
+}

@@ -25,4 +25,23 @@ import Time
         #expect(instant.day.contains(instant))
         #expect(instant.day.upperBound == Time.Instant(secondsSinceUnixEpoch: 0))
     }
+
+    @Test(
+        arguments: [
+            (Int64(-61), Int32(0), Int64(-61), Int64(-120)), (-1, 999_999_999, -1, -60), (0, 0, 0, 0),
+            (0, 1, 0, 0), (59, 999_999_999, 59, 0), (60, 500_000_000, 60, 60),
+        ]
+    )
+    func `an instant is floored to the unit boundary at or before it`(seconds: Int64, fraction: Int32, second: Int64, minute: Int64) throws {
+        let instant = try Time.Instant(secondsSinceUnixEpoch: seconds, nanosecondFraction: fraction)
+        #expect(instant.floored(to: Time.Second.self) == Time.Instant(secondsSinceUnixEpoch: second))
+        #expect(instant.floored(to: Time.Minute.self) == Time.Instant(secondsSinceUnixEpoch: minute))
+    }
+
+    @Test func `a unit finer than the fraction leaves the instant`() throws {
+        let instant = try Time.Instant(secondsSinceUnixEpoch: 1_798_200_000, nanosecondFraction: 123_456_789)
+        let millisecond = try Time.Instant(secondsSinceUnixEpoch: 1_798_200_000, nanosecondFraction: 123_000_000)
+        #expect(instant.floored(to: Time.Picosecond.self) == instant)
+        #expect(instant.floored(to: Time.Millisecond.self) == millisecond)
+    }
 }
