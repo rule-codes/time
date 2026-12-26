@@ -180,4 +180,32 @@ extension Time.Instant {
             preconditionFailure("The unit boundary before an instant requires a representable instant")
         }
     }
+
+    public func ceiled<Unit: Time.Unit>(to _: Unit.Type, after delay: Swift.Duration = .zero) -> Time.Instant {
+        let sum = coordinate.offset.attoseconds.addingReportingOverflow(delay.attoseconds)
+        let end = sum.overflow ? (delay.attoseconds < 0 ? Int128.min : Int128.max) : sum.partialValue
+        let boundary: Time.Nanosecond
+        do throws(Time.Conversion.Error) {
+            let elapsed = try Time.Attosecond(end).converted(to: Unit.self)
+            boundary = try Unit(Rational(elapsed.value.ceiling)).converted(to: Time.Nanosecond.self)
+        } catch {
+            preconditionFailure("A temporal unit converts to and from attoseconds")
+        }
+        let nanoseconds: Int128
+        do throws(Rational.Error) {
+            nanoseconds = try Rational(boundary.value.ceiling).integer(as: Int128.self)
+        } catch {
+            nanoseconds = end < 0 ? .min : .max
+        }
+        let split = nanoseconds.quotientAndRemainder(dividingBy: 1_000_000_000)
+        let seconds = split.remainder < 0 ? split.quotient - 1 : split.quotient
+        guard let representable = Int64(exactly: seconds) else {
+            return Time.Instant(secondsSinceUnixEpoch: Int64(clamping: seconds))
+        }
+        return Time.Instant(
+            _unchecked: (),
+            secondsSinceUnixEpoch: representable,
+            nanosecondFraction: Int32(split.remainder < 0 ? split.remainder + 1_000_000_000 : split.remainder)
+        )
+    }
 }
