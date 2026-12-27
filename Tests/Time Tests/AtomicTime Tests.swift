@@ -21,14 +21,14 @@ extension `AtomicTime Tests` {
         }
 
         @Test(arguments: [-172_801, -86_400, -1, 0, 1, 86_399, 86_400, 172_801])
-        func `Dividing seconds yields whole days and a bounded remainder that reconstruct the input`(seconds: Int) {
+        func `Dividing seconds yields whole days and a bounded remainder that reconstruct the input`(seconds: Int64) {
             let components = Time.Conversion.components(fromSeconds: seconds)
             let clock = Time.Conversion.seconds(
                 hour: components.hour,
                 minute: components.minute,
                 second: components.second
             )
-            #expect(components.days * Time.Conversion.Seconds.day + Int(bitPattern: clock) == seconds)
+            #expect(components.days * Int64(Time.Conversion.Seconds.day) + Int64(Int(bitPattern: clock)) == seconds)
             #expect((0..<Time.Conversion.Seconds.day).contains(Int(bitPattern: clock)))
         }
 

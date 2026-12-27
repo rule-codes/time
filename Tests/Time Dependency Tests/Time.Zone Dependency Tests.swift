@@ -70,7 +70,32 @@
 
         #if os(macOS) || os(Linux)
             @Test
-            func `the live rule follows the summer time of the system zone`() async {
+            func `the live rule follows a change of the system zone`() async {
+                await #expect(processExitsWith: .success) {
+                    let instant = Time.Instant(secondsSinceUnixEpoch: 1_000_000)
+                    withDependencies(mode: .live) {
+                        @Dependency(\.timeZone) var rule
+                        _ = unsafe setenv("TZ", "XXX-1", 1)
+                        #expect(rule.offset(at: instant) == .seconds(3_600))
+                        _ = unsafe setenv("TZ", "YYY-2", 1)
+                        #expect(rule.offset(at: instant) == .seconds(7_200))
+                    }
+                }
+            }
+
+            @Test
+            func `an instant whose year the system cannot hold is read in UTC`() async {
+                await #expect(processExitsWith: .success) {
+                    _ = unsafe setenv("TZ", "XXX-1", 1)
+                    withDependencies(mode: .live) {
+                        @Dependency(\.timeZone) var rule
+                        #expect(rule.offset(at: Time.Instant(secondsSinceUnixEpoch: .max)).isUTC)
+                    }
+                }
+            }
+
+            @Test
+            func `the live rule follows the summer the summer time of the system zone`() async {
                 await #expect(processExitsWith: .success) {
                     _ = unsafe setenv("TZ", "XXX-1YYY,M3.5.0,M10.5.0/3", 1)
                     let winter = try Time.Zone(hours: 1)

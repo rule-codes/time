@@ -3,7 +3,7 @@ import Time
 
 private let transition: Int64 = 1_000_000
 
-private func rule(from before: Int, to after: Int) -> Time.Zone.Rule {
+private func rule(from before: Difference, to after: Difference) -> Time.Zone.Rule {
     Time.Zone.Rule { instant in .seconds(instant.seconds < transition ? before : after) }
 }
 
@@ -59,6 +59,21 @@ extension `Time.Zone.Rule Tests` {
         func `the first skipped local time resolves later to the transition itself`() throws {
             let spring = rule(from: 3_600, to: 7_200)
             #expect(try spring.instant(local: reading(3_600), ambiguous: .earlier, skipped: .later) == reading(0))
+        }
+
+        @Test
+        func `a zone behind UTC gives an instant after the local time`() throws {
+            let west = rule(from: -18_000, to: -18_000)
+            #expect(try west.instant(local: reading(0), ambiguous: .earlier, skipped: .later) == reading(18_000))
+        }
+
+        @Test(arguments: [Polarity.positive, .negative])
+        func `the largest offset moves a local time out of range and throws overflow`(polarity: Polarity) {
+            let offset = Difference(polarity: polarity, magnitude: Difference.Magnitude(Cardinal(UInt.max)))
+            let rule = Time.Zone.Rule { _ in .seconds(offset) }
+            #expect(throws: Time.Instant.Error.overflow) {
+                try rule.instant(local: reading(0), ambiguous: .earlier, skipped: .later)
+            }
         }
 
         @Test

@@ -39,8 +39,13 @@ extension Time.Zone {
         self = try Self.hours(hours)
     }
 
-    public init<Seconds: BinaryInteger>(seconds: Seconds) {
+    public init(seconds: Difference) {
         self = Self.seconds(seconds)
+    }
+
+    @_disfavoredOverload
+    public init<Seconds: BinaryInteger>(seconds: Seconds) throws(Difference.Error) {
+        self = try Self.seconds(seconds)
     }
 }
 
@@ -61,10 +66,9 @@ extension Time.Zone {
         Self(offset: Time.Second.offset(seconds))
     }
 
-    public static func seconds<Seconds: BinaryInteger>(_ seconds: Seconds) -> Self {
-        guard let magnitude = UInt(exactly: seconds.magnitude) else {
-            preconditionFailure("A zone offset in seconds fits in a Difference")
-        }
+    @_disfavoredOverload
+    public static func seconds<Seconds: BinaryInteger>(_ seconds: Seconds) throws(Difference.Error) -> Self {
+        guard let magnitude = UInt(exactly: seconds.magnitude) else { throw .overflow }
         return .seconds(
             Difference(
                 polarity: seconds < 0 ? .negative : .positive,

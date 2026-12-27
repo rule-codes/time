@@ -10,8 +10,8 @@ extension Time {
         microsecond: Time.Millisecond.Microsecond,
         nanosecond: Time.Microsecond.Nanosecond
     ) -> Time.Count<Time.Nanosecond> {
-        let nanoseconds = millisecond.value * 1_000_000 + microsecond.value * 1_000 + nanosecond.value
-        return Time.Nanosecond.count(Cardinal(UInt(nanoseconds)))
+        let nanoseconds = millisecond.value &* 1_000_000 &+ microsecond.value &* 1_000 &+ nanosecond.value
+        return Time.Nanosecond.count(Cardinal(UInt(bitPattern: nanoseconds)))
     }
 }
 

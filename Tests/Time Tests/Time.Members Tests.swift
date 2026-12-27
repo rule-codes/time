@@ -16,6 +16,7 @@ extension `Time.Members Tests` {
             #expect(try roundTripped(Time.Minute(7)) == Time.Minute(7))
             #expect(try roundTripped(Time.Nanosecond(7)) == Time.Nanosecond(7))
             #expect(try roundTripped(Time.Picosecond(7)) == Time.Picosecond(7))
+            #expect(try roundTripped(Time.Second(7)) == Time.Second(7))
             #expect(try roundTripped(Time.Yoctosecond(7)) == Time.Yoctosecond(7))
             #expect(try roundTripped(Time.Zeptosecond(7)) == Time.Zeptosecond(7))
         }
@@ -41,7 +42,7 @@ extension `Time.Members Tests` {
             let start = Time.Instant(secondsSinceUnixEpoch: 10)
             #expect(try (start + Time.Second(5)).seconds == 15)
             #expect(try (start - Time.Second(5)).seconds == 5)
-            #expect(try Time.Epoch.Unix.instant(exactlyAfter: .seconds(10)) == start)
+            #expect(try Time.Epoch.Unix.instant(after: .seconds(10)) == start)
             #expect(Time.Instant(_unchecked: (), secondsSinceUnixEpoch: 10, nanosecondFraction: 0) == start)
         }
 

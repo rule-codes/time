@@ -16,6 +16,7 @@
         func `Time durations counted by hand`() {
             Self.record("Swift.Duration.in", expected: 0) { Benchmark.consume(Self.second.in) }
             Self.record("Tagged.offset(_:)", expected: 0) { Benchmark.consume(Time.Coordinate.offset(Self.second)) }
+            Self.record("Tagged.reference", expected: 0) { Benchmark.consume(Time.Coordinate.reference) }
             Self.record("Time.Duration.Reading.init(_:)", expected: 0) {
                 Benchmark.consume(Time.Duration.Reading(Self.second))
             }
@@ -48,12 +49,6 @@
         func `Time instants counted by hand`() {
             Self.record("Time.Instant.+(_:_:)", expected: 0) { Benchmark.consume(Self.instant + Self.second) }
             Self.record("Time.Instant.-(_:_:)", expected: 0) { Benchmark.consume(Self.instant - Self.second) }
-            Self.record("Time.Instant.add(instant:duration:)", expected: 0) {
-                Benchmark.consume(Time.Instant.add(instant: Self.instant, duration: Self.second))
-            }
-            Self.record("Time.Instant.subtract(duration:from:)", expected: 0) {
-                Benchmark.consume(Time.Instant.subtract(duration: Self.second, from: Self.instant))
-            }
             Self.record("Time.Instant.advanced(by: Swift.Duration)", expected: 0) {
                 Benchmark.consume(Self.instant.advanced(by: Self.second))
             }
@@ -64,20 +59,17 @@
                 do { Benchmark.consume(try Self.instant.advanced(exactly: Self.second)) } catch {}
             }
             Self.record("Time.Instant.day", expected: 0) {
-                Benchmark.consume(Self.instant.day)
+                do { Benchmark.consume(try Self.instant.day) } catch {}
             }
         }
 
         @Test
         func `Time epochs counted by hand`() {
             Self.record("Time.Epoch.`Protocol`.instant(after: Swift.Duration)", expected: 0) {
-                Benchmark.consume(Time.Epoch.Unix.instant(after: Self.second))
+                do { Benchmark.consume(try Time.Epoch.Unix.instant(after: Self.second)) } catch {}
             }
             Self.record("Time.Epoch.`Protocol`.instant(after: Time.Quantity<Unit>)", expected: 0) {
                 do { Benchmark.consume(try Time.Epoch.Unix.instant(after: Time.Second(1))) } catch {}
-            }
-            Self.record("Time.Epoch.`Protocol`.instant(exactlyAfter:)", expected: 0) {
-                do { Benchmark.consume(try Time.Epoch.Unix.instant(exactlyAfter: Self.second)) } catch {}
             }
             Self.record("Time.Epoch.`Protocol`.duration(to:)", expected: 0) {
                 Benchmark.consume(Time.Epoch.Unix.duration(to: Self.instant))

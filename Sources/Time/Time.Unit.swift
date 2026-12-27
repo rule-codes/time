@@ -52,28 +52,22 @@ extension Time.Conversion {
         to: To.Type
     ) throws(Time.Conversion.Error) -> Ratio<From, To> {
         let source = From.seconds
-        let target = To.seconds
-        guard source.polarity != nil && target.polarity != nil else { throw .zeroFactor }
-        guard source.polarity == .positive && target.polarity == .positive else {
-            throw .negativeFactor
-        }
+        guard source.polarity != nil else { throw .zeroFactor }
         let inverse: Ratio<Time.Second, To>
         do throws(Ratio<To, Time.Second>.Error) {
-            inverse = try target.inverted()
-        } catch { throw Error(error) }
-        do throws(Ratio<From, Time.Second>.Error) {
-            return try source.composed(with: inverse)
-        } catch { throw Error(error) }
+            inverse = try To.seconds.inverted()
+        } catch { throw .zeroFactor }
+        guard source.polarity == .positive && inverse.polarity == .positive else {
+            throw .negativeFactor
+        }
+        return Ratio(source.value * inverse.value)
     }
 
     public static func quantity<From: Time.Unit, To: Time.Unit>(
         _ value: Time.Quantity<From>,
         to: To.Type
     ) throws(Time.Conversion.Error) -> Time.Quantity<To> {
-        let factor = try ratio(from: From.self, to: To.self)
-        do throws(Ratio<From, To>.Error) {
-            return To(try factor.applying(to: value.value))
-        } catch { throw Error(error) }
+        To(try ratio(from: From.self, to: To.self).value * value.value)
     }
 
     public static func count<From: Time.Unit, To: Time.Unit>(
@@ -98,11 +92,10 @@ extension Time.Conversion {
 }
 
 extension Time.Conversion {
-    static func scale<From, To>(
-        numerator: UInt128,
-        denominator: UInt128 = 1
-    ) -> Ratio<From, To> {
-        do { return try Ratio(numerator: numerator, denominator: denominator) } catch { preconditionFailure("The temporal unit scale is representable") }
+    internal static func scale<Unit>(perSecond count: UInt128) -> Ratio<Unit, Time.Second> {
+        do throws(Ratio<Unit, Time.Second>.Error) {
+            return try Ratio(numerator: 1, denominator: count)
+        } catch { preconditionFailure("A second holds at least one of the unit") }
     }
 }
 

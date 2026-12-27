@@ -60,8 +60,8 @@ extension `Exact Tests` {
             #expect(yoctoseconds.value.denominator == 1)
         }
 
-        @Test(arguments: [Int.min, -86_401, -1, 0, 1, 86_401, Int.max])
-        func `clock decomposition preserves negative carry at every bound`(seconds: Int) {
+        @Test(arguments: [Int64.min, -86_401, -1, 0, 1, 86_401, Int64.max])
+        func `clock decomposition preserves negative carry at every bound`(seconds: Int64) {
             let parts = Time.Conversion.components(fromSeconds: seconds)
             let remainder = Time.Conversion.seconds(hour: parts.hour, minute: parts.minute, second: parts.second)
             #expect(Int128(parts.days) * Int128(Time.Conversion.Seconds.day) + Int128(Int(bitPattern: remainder)) == Int128(seconds))
@@ -75,10 +75,10 @@ extension `Exact Tests` {
             #expect(displacement.value.numerator == Integer(UInt64.max) * 1_000_000_000 + 999_999_999)
             #expect(try first.advanced(by: displacement) == last)
             #expect(try last.advanced(by: last.displacement(to: first)) == first)
-            let duration = try first.duration(exactlyTo: last)
+            let duration = first.duration(to: last)
             #expect(duration.attoseconds == Int128(UInt64.max) * 1_000_000_000_000_000_000 + 999_999_999_000_000_000)
             #expect(try first.advanced(exactly: duration) == last)
-            #expect(try last.advanced(exactly: first.duration(exactlyTo: last) * -1) == first)
+            #expect(try last.advanced(exactly: first.duration(to: last) * -1) == first)
             #expect(last - duration == first)
             #expect(first + duration == last)
             #expect(throws: Time.Instant.Error.overflow) { try first.advanced(by: Time.Nanosecond(-1)) }
@@ -126,7 +126,7 @@ extension `Exact Tests` {
 
         @Test func `fixed zone formatting retains negative subminute offsets`() throws {
             #expect(Time.Zone.seconds(-1).description == "-00:00:01")
-            #expect(Time.Zone.seconds(-30 * 60).description == "-00:30")
+            #expect(Time.Zone.seconds(-1_800).description == "-00:30")
             #expect(Time.Zone.seconds(30).description == "+00:00:30")
             #expect(try Time.Zone.hours(0, minutes: -30).description == "-00:30")
             #expect(throws: Difference.Error.overflow) { try Time.Zone.hours(Int.max) }

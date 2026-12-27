@@ -13,7 +13,7 @@ extension `Time.Zone.Rule+Foundation.TimeZone Tests` {
         func `a fixed Foundation zone yields its offset`(_ seconds: Int) throws {
             let zone = try #require(TimeZone(secondsFromGMT: seconds))
             let rule = Time.Zone.Rule(zone)
-            #expect(rule.offset(at: Time.Instant(secondsSinceUnixEpoch: 1_700_000_000)) == .seconds(seconds))
+            #expect(try rule.offset(at: Time.Instant(secondsSinceUnixEpoch: 1_700_000_000)) == Time.Zone(seconds: seconds))
         }
 
         @Test

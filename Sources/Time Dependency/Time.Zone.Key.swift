@@ -36,13 +36,13 @@
                 var seconds = __time64_t(Swift.max(instant.seconds, 86_400))
                 var local = tm()
                 guard unsafe _localtime64_s(&local, &seconds) == 0 else { return .utc }
-                return .seconds(unsafe _mkgmtime64(&local) - seconds)
+                return .seconds(Difference(exactly: Int(unsafe _mkgmtime64(&local) - seconds)))
             #else
                 tzset()
                 var seconds = time_t(clamping: instant.seconds)
                 var local = unsafe tm()
                 guard unsafe localtime_r(&seconds, &local) != nil else { return .utc }
-                return .seconds(Int(unsafe local.tm_gmtoff))
+                return .seconds(Difference(exactly: Int(unsafe local.tm_gmtoff)))
             #endif
         }
     }

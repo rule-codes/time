@@ -24,8 +24,8 @@ extension Time.Zone.Rule {
         let day = Swift.Duration.seconds(Time.Conversion.Seconds.day)
         let before = offset(at: try local.advanced(exactly: .zero - day))
         let after = offset(at: try local.advanced(exactly: day))
-        let first = try local.advanced(exactly: .zero - Self.duration(of: before))
-        let second = try local.advanced(exactly: .zero - Self.duration(of: after))
+        let first = try local.advanced(exactly: Self.reversal(of: before))
+        let second = try local.advanced(exactly: Self.reversal(of: after))
         let firstValid = offset(at: first) == before
         let secondValid = offset(at: second) == after
         let candidates =
@@ -40,10 +40,10 @@ extension Time.Zone.Rule {
         }
     }
 
-    private static func duration(of zone: Time.Zone) -> Swift.Duration {
+    private static func reversal(of zone: Time.Zone) -> Swift.Duration {
         let offset = zone.offset.underlying
-        let magnitude = Int128(UInt(offset.magnitude.value))
-        return .seconds(offset.polarity == .negative ? -magnitude : magnitude)
+        let attoseconds = Int128(UInt(offset.magnitude.value)) &* 1_000_000_000_000_000_000
+        return Swift.Duration(attoseconds: offset.polarity == .negative ? attoseconds : 0 &- attoseconds)
     }
 }
 

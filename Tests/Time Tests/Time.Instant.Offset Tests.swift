@@ -27,6 +27,12 @@ extension `Time.Instant.Offset Tests` {
             #expect(try Time.Instant.Offset<Time.Epoch.Unix, Time.Millisecond>(after).value == 1_999)
         }
 
+        @Test func `a unit without a length counts nothing`() {
+            #expect(throws: Time.Instant.Error.conversion(.zeroFactor)) {
+                try Time.Instant.Offset<Time.Epoch.Unix, Zero>(Time.Instant(secondsSinceUnixEpoch: 1)).value
+            }
+        }
+
         @Test func `a count outside the range of instants throws`() {
             #expect(throws: Time.Instant.Error.self) {
                 try Time.Instant.Offset<Time.Epoch.Unix, Time.Day>(Int64.max)
@@ -37,4 +43,10 @@ extension `Time.Instant.Offset Tests` {
             }
         }
     }
+}
+
+private struct Zero: Time.Unit {
+    let value: Rational
+    init(_ value: Rational) { self.value = value }
+    static var seconds: Ratio<Self, Time.Second> { .zero }
 }

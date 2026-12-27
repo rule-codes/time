@@ -1,7 +1,5 @@
 public import Ratio
 
 extension Time.Minute: Time.Unit {
-    public static let seconds: Ratio<Time.Minute, Time.Second> = {
-        Time.Conversion.scale(numerator: 60, denominator: 1)
-    }()
+    public static let seconds = Ratio<Time.Minute, Time.Second>(Time.Conversion.Seconds.minute)
 }

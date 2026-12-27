@@ -1,9 +1,5 @@
 public import Ratio
 
 extension Time.Attosecond: Time.Unit {
-    public static let seconds: Ratio<Time.Attosecond, Time.Second> = {
-        let step: Ratio<Time.Attosecond, Time.Femtosecond> =
-            Time.Conversion.scale(numerator: 1, denominator: 1000)
-        do { return try step.composed(with: Time.Femtosecond.seconds) } catch { preconditionFailure("The temporal unit scale is representable") }
-    }()
+    public static let seconds: Ratio<Time.Attosecond, Time.Second> = Time.Conversion.scale(perSecond: 1_000_000_000_000_000_000)
 }
