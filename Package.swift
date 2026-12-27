@@ -46,7 +46,7 @@ let package = Package(
         .target(
             name: "Time",
             dependencies: [
-                .product(name: "Affine", package: "affine"),
+                .product(name: "Affine", package: "affine", condition: .when(traits: ["Affine"])),
                 .product(name: "Addition", package: "addition"),
                 .product(name: "Coordinate", package: "coordinate"),
                 .product(name: "Cardinal", package: "cardinal"),
