@@ -15,73 +15,73 @@
   },
   {
     "place": "Sources/Time Dependency/Time.Zone.Key.swift system unseen",
-    "digest": "81dfa210c2a69a8b-a21d7fa97f38bcb7",
+    "digest": "81dfa210c2a69a8b-87932ba9950b28d8",
     "claim": "safe",
     "reason": "tzset takes no argument and returns nothing: it reads the variable TZ, or the zone file, and takes UTC for a value it cannot read. It has no precondition.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time Dependency/Time.Zone.Key.swift system unseen",
-    "digest": "eec40c50852ae742-a21d7fa97f38bcb7",
+    "digest": "eec40c50852ae742-87932ba9950b28d8",
     "claim": "safe",
     "reason": "`seconds` and `local` are two local variables of this function, so both pointers are valid during the call. localtime_r takes every time_t, and returns null for a year that does not fit, which the guard of this same line answers with UTC.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time Foundation Integration/Foundation.Date.swift init unseen",
-    "digest": "18a82e8f54e721f7-0dfef1bc262490be",
+    "digest": "18a82e8f54e721f7-734532221650f5cd",
     "claim": "safe",
     "reason": "Date(timeIntervalSince1970:) takes every Double. The one handed over is finite: the sum of Double(instant.seconds), an Int64, and Double(instant.nanoseconds) / 1_000_000_000, an Int32 divided by a constant.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time Foundation Integration/Time.Zone.Rule.swift init unseen",
-    "digest": "754e8f689e0d3e56-065ae3f773c07248",
+    "digest": "754e8f689e0d3e56-9db15373d24f700d",
     "claim": "safe",
     "reason": "TimeZone.secondsFromGMT(for:) takes every Date, and `Foundation.Date(instant)` in this declaration makes a finite one from every instant.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time/Time.Instant.swift + call",
-    "digest": "0eb555f3ec3fe1d3-4ef0d4f7fbc2aacb",
+    "digest": "0eb555f3ec3fe1d3-6067c676a7267cd4",
     "claim": "precondition",
     "reason": "The operator is another spelling of advanced(by:), which InstantProtocol fixes and which can neither throw nor return nothing, and it carries the condition of that method. advanced(exactly:) throws in place of stopping. An exit test holds the first instant past the last.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time/Time.Instant.swift - call",
-    "digest": "d5bec56c88ff3cc7-4ef0d4f7fbc2aacb",
+    "digest": "d5bec56c88ff3cc7-6067c676a7267cd4",
     "claim": "precondition",
     "reason": "The operator is another spelling of advanced(by:), which InstantProtocol fixes and which can neither throw nor return nothing, and it carries the condition of that method. advanced(exactly:) throws in place of stopping. An exit test holds the first instant before the first.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time/Time.Instant.swift advanced precondition",
-    "digest": "b571ad0e6db73969-4ef0d4f7fbc2aacb",
+    "digest": "b571ad0e6db73969-6067c676a7267cd4",
     "claim": "precondition",
     "reason": "InstantProtocol fixes advanced(by:), which can neither throw nor return nothing. The duration must be whole nanoseconds and end at an instant whose seconds fit in Int64; advanced(exactly:) throws in place of stopping. Exit tests hold both boundaries.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time/Time.Instant.swift day range",
-    "digest": "dd2acbd1b9ceafb7-59a71d1a9f6fee42",
+    "digest": "dd2acbd1b9ceafb7-cb29d6a142e13307",
     "claim": "safe",
     "reason": "The guard before it throws unless `start.partialValue` plus Time.Conversion.Seconds.day, 86_400, fits in Int64, so the end is 86,400 seconds after the start, and init(secondsSinceUnixEpoch:) keeps both unchanged.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time/Time.Instant.swift duration arithmetic",
-    "digest": "a36331962887e1c5-0dfef1bc262490be",
+    "digest": "a36331962887e1c5-734532221650f5cd",
     "claim": "safe",
     "reason": "Every initializer of Instant keeps its offset at whole seconds that fit in Int64 and less than one second beyond: two take an Int64 and at most 999_999_999 nanoseconds, and init(attoseconds:) throws unless its seconds fit. The offsets are thus less than 2^64 seconds apart, and a Duration holds more than 2^66.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time/Time.Instant.swift init precondition",
-    "digest": "b9b03b18b1c55562-f54f8ce939f825f5",
+    "digest": "b9b03b18b1c55562-20fc109a24225b04",
     "claim": "precondition",
     "reason": "The condition belongs to this initializer, whose label is `_unchecked`: the caller promises a fraction from 0 up to 999_999_999. init(secondsSinceUnixEpoch:nanosecondFraction:) throws in place of stopping. Exit tests hold both boundaries.",
-    "writer": 9695
+    "writer": 9625
   },
   {
     "place": "Sources/Time/Time.Unit.swift Time.Conversion.scale unrun",

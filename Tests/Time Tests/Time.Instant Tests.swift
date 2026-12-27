@@ -116,6 +116,30 @@ import Time
         }
     }
 
+    @Test func `a clamped advance is the exact one inside the range of instants, and ends at the nearest instant outside it`() throws {
+        let first = Time.Instant(secondsSinceUnixEpoch: .min)
+        let last = try Time.Instant(secondsSinceUnixEpoch: .max, nanosecondFraction: 999_999_999)
+        let moment = try Time.Instant(secondsSinceUnixEpoch: 400, nanosecondFraction: 5)
+        for step in [Swift.Duration.zero, .nanoseconds(1), .nanoseconds(-6), .seconds(300), .seconds(-401)] {
+            #expect(moment.advanced(clamping: step) == moment + step)
+        }
+        #expect(last.advanced(clamping: .zero) == last)
+        #expect(last.advanced(clamping: .nanoseconds(1)) == last)
+        #expect(last.advanced(clamping: .nanoseconds(-1)) == last - .nanoseconds(1))
+        #expect(first.advanced(clamping: .zero) == first)
+        #expect(first.advanced(clamping: .nanoseconds(-1)) == first)
+        #expect(first.advanced(clamping: .nanoseconds(1)) == first + .nanoseconds(1))
+        #expect(moment.advanced(clamping: Swift.Duration(attoseconds: .max)) == last)
+        #expect(moment.advanced(clamping: Swift.Duration(attoseconds: .min)) == first)
+    }
+
+    @Test func `a clamped advance goes back to the whole nanosecond at or before its end`() {
+        let epoch = Time.Instant(secondsSinceUnixEpoch: 0)
+        #expect(epoch.advanced(clamping: Swift.Duration(attoseconds: 1_999_999_999)) == epoch + .nanoseconds(1))
+        #expect(epoch.advanced(clamping: Swift.Duration(attoseconds: -1)) == epoch - .nanoseconds(1))
+        #expect(epoch.advanced(clamping: Swift.Duration(attoseconds: -1_000_000_000)) == epoch - .nanoseconds(1))
+    }
+
     @Test func `a unit longer than the range of durations ends at the last whole second`() throws {
         let instant = Time.Instant(secondsSinceUnixEpoch: 1)
         #expect(try instant.ceiled(to: Endless.self) == Time.Instant(secondsSinceUnixEpoch: .max))

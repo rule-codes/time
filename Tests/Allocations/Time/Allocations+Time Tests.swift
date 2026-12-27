@@ -55,6 +55,9 @@
             Self.record("Time.Instant.advanced(by: Time.Quantity<Unit>)", expected: 0) {
                 do { Benchmark.consume(try Self.instant.advanced(by: Time.Second(1))) } catch {}
             }
+            Self.record("Time.Instant.advanced(clamping:)", expected: 0) {
+                Benchmark.consume(Self.instant.advanced(clamping: Self.second))
+            }
             Self.record("Time.Instant.advanced(exactly:)", expected: 0) {
                 do { Benchmark.consume(try Self.instant.advanced(exactly: Self.second)) } catch {}
             }

@@ -105,6 +105,17 @@ extension Time.Instant {
         return try Self(attoseconds: result.partialValue)
     }
 
+    public func advanced(clamping duration: Swift.Duration) -> Self {
+        let last: Int128 = 9_223_372_036_854_775_807_999_999_999_000_000_000
+        let end = min(attoseconds(after: duration), last)
+        let excess = end % 1_000_000_000
+        do throws(Time.Instant.Error) {
+            return try Self(attoseconds: end &- (excess < 0 ? excess + 1_000_000_000 : excess))
+        } catch {
+            return Self(secondsSinceUnixEpoch: .min)
+        }
+    }
+
     public static func + (lhs: Self, rhs: Swift.Duration) -> Self { lhs.advanced(by: rhs) }
 
     public static func - (lhs: Self, rhs: Swift.Duration) -> Self {
