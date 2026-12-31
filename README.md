@@ -4,7 +4,7 @@ Use the Time module when you need a wall-clock moment measured from the Unix epo
 
 Class: atom.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
@@ -18,10 +18,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 SwiftPM knows a package by the last part of its address, so an app that takes this package, directly or through another, and also wants davedelong/time must take davedelong/time as a copy or fork under another name and give its `Time` module an alias with `moduleAliases`.
 
 SwiftPM knows a package by the last part of its address, so an app that takes this package, directly or through another, and also wants dreymonde/Time must take dreymonde/Time as a copy or fork under another name and give its `Time` module an alias with `moduleAliases`.
-
-Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
-
-`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
 
 Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
 
