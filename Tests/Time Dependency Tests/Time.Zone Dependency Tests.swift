@@ -1,5 +1,6 @@
 #if Dependency
     import Dependency_Test_Support
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import Time
     import Time_Dependency
@@ -15,7 +16,7 @@
     #endif
 
     extension Time.Zone {
-        @Suite(.dependencies, .timeLimit(.minutes(1)))
+        @Suite(.dependencies, .hang)
         struct Dependency {
             @Suite struct Unit {}
         }
