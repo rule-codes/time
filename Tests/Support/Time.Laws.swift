@@ -1,3 +1,4 @@
+public import Rational
 public import Time
 
 extension Time {
@@ -29,5 +30,16 @@ extension Time.Laws {
             && end - duration == start
             && start.duration(to: end) == duration
             && start.advanced(by: duration) == end
+    }
+
+    public static func unit<Unit: Time.Unit>(_: Unit.Type, of value: Rational) -> Bool {
+        do throws(Time.Conversion.Error) {
+            _ = try Time.Conversion.ratio(from: Unit.self, to: Unit.self)
+        } catch { return false }
+        return Unit(value).value == value
+    }
+
+    public static func epoch<Epoch: Time.Epoch.`Protocol`>(_: Epoch.Type, reaches instant: Time.Instant) -> Bool {
+        Epoch.instant == Epoch.instant && Epoch.instant.advanced(by: Epoch.duration(to: instant)) == instant
     }
 }

@@ -1,5 +1,10 @@
+import Rational
 import Testing
 import Time_Test_Support
+
+private enum Millennium: Time.Epoch.`Protocol` {
+    static var instant: Time.Instant { Time.Instant(secondsSinceUnixEpoch: 946_684_800) }
+}
 
 @Suite struct `Time.Laws Tests` {
     @Test(arguments: [
@@ -23,5 +28,26 @@ import Time_Test_Support
                 #expect(Time.Laws.displacement(from: earlier, to: later))
             }
         }
+    }
+
+    @Test(arguments: [Rational(0), Rational(1), Rational(-7)])
+    func `every unit keeps its value and counts a positive part of a second`(value: Rational) {
+        #expect(Time.Laws.unit(Time.Day.self, of: value))
+        #expect(Time.Laws.unit(Time.Hour.self, of: value))
+        #expect(Time.Laws.unit(Time.Minute.self, of: value))
+        #expect(Time.Laws.unit(Time.Second.self, of: value))
+        #expect(Time.Laws.unit(Time.Millisecond.self, of: value))
+        #expect(Time.Laws.unit(Time.Microsecond.self, of: value))
+        #expect(Time.Laws.unit(Time.Nanosecond.self, of: value))
+        #expect(Time.Laws.unit(Time.Picosecond.self, of: value))
+        #expect(Time.Laws.unit(Time.Femtosecond.self, of: value))
+        #expect(Time.Laws.unit(Time.Attosecond.self, of: value))
+        #expect(Time.Laws.unit(Time.Zeptosecond.self, of: value))
+        #expect(Time.Laws.unit(Time.Yoctosecond.self, of: value))
+    }
+
+    @Test(arguments: [Int64(-1), 0, 946_684_800, 1_700_000_000])
+    func `an epoch is one instant that reaches every other`(seconds: Int64) {
+        #expect(Time.Laws.epoch(Millennium.self, reaches: Time.Instant(secondsSinceUnixEpoch: seconds)))
     }
 }

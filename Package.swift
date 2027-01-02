@@ -89,7 +89,8 @@ let package = Package(
         .target(
             name: "Time Test Support",
             dependencies: [
-                .target(name: "Time")
+                .product(name: "Rational", package: "rational"),
+                .target(name: "Time"),
             ],
             path: "Tests/Support"
         ),
