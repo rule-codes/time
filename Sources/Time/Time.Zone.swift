@@ -72,7 +72,7 @@ extension Time.Zone {
         return .seconds(
             Difference(
                 polarity: seconds < 0 ? .negative : .positive,
-                magnitude: Difference.Magnitude(Cardinal(magnitude))
+                magnitude: Difference.Magnitude(magnitude)
             )
         )
     }
@@ -93,7 +93,7 @@ extension Time.Zone {
         return .seconds(
             Difference(
                 polarity: value < 0 ? .negative : .positive,
-                magnitude: Difference.Magnitude(Cardinal(magnitude))
+                magnitude: Difference.Magnitude(magnitude)
             )
         )
     }

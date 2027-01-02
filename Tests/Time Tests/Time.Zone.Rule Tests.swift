@@ -69,7 +69,7 @@ extension `Time.Zone.Rule Tests` {
 
         @Test(arguments: [Polarity.positive, .negative])
         func `the largest offset moves a local time out of range and throws overflow`(polarity: Polarity) {
-            let offset = Difference(polarity: polarity, magnitude: Difference.Magnitude(Cardinal(UInt.max)))
+            let offset = Difference(polarity: polarity, magnitude: Difference.Magnitude(Cardinal.max))
             let rule = Time.Zone.Rule { _ in .seconds(offset) }
             #expect(throws: Time.Instant.Error.overflow) {
                 try rule.instant(local: reading(0), ambiguous: .earlier, skipped: .later)

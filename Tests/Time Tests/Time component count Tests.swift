@@ -14,7 +14,7 @@ extension `Time component count Tests` {
 
         @Test func `a clock component rejects a count outside its range and reports it clamped to Int`() {
             #expect(throws: Time.Day.Hour.Error.invalidHour(24)) { try Time.Day.Hour(24) }
-            #expect(throws: Time.Hour.Minute.Error.invalidMinute(Int.max)) { try Time.Hour.Minute(Cardinal(UInt.max)) }
+            #expect(throws: Time.Hour.Minute.Error.invalidMinute(Int.max)) { try Time.Hour.Minute(Cardinal.max) }
         }
 
         @Test func `a zone accepts every integer type`() throws {
@@ -27,7 +27,7 @@ extension `Time component count Tests` {
 
         @Test func `a zone takes every Difference and refuses seconds a Difference cannot hold`() throws {
             #expect(Time.Zone(seconds: Difference(exactly: Int.min)).inverted().offset.underlying.magnitude == Difference(exactly: Int.min).magnitude)
-            #expect(try Time.Zone(seconds: UInt64.max).offset.underlying.magnitude.value == Cardinal(UInt.max))
+            #expect(try Time.Zone(seconds: UInt64.max).offset.underlying.magnitude.value == Cardinal.max)
             #expect(throws: Difference.Error.overflow) { try Time.Zone(seconds: Int128(UInt64.max) + 1) }
             #expect(throws: Difference.Error.overflow) { try Time.Zone.seconds(Int128.min) }
         }

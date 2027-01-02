@@ -30,8 +30,8 @@ extension `Exact Tests` {
         }
 
         @Test func `count and offset conversions preserve roles and report inexactness`() throws {
-            let seconds = try Time.Conversion.count(Time.Minute.count(Cardinal(2 as UInt)), to: Time.Second.self)
-            #expect(seconds.underlying == Cardinal(120 as UInt))
+            let seconds = try Time.Conversion.count(Time.Minute.count(Cardinal(2)), to: Time.Second.self)
+            #expect(seconds.underlying == Cardinal(120))
             let offset = try Time.Conversion.offset(Time.Minute.offset(Difference(-2)), to: Time.Second.self)
             #expect(offset.underlying == Difference(-120))
             #expect(throws: Time.Conversion.Error.inexact) {

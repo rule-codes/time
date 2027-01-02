@@ -80,17 +80,17 @@ extension `Time conversion Tests` {
             #expect(seconds.value == (try Rational(numerator: 3, denominator: 2)))
             #expect(try seconds.converted(to: HalfSecond.self).value == 3)
             #expect(throws: Time.Conversion.Error.inexact) {
-                try Time.Conversion.count(HalfSecond.count(Cardinal(3 as UInt)), to: Time.Second.self)
+                try Time.Conversion.count(HalfSecond.count(Cardinal(3)), to: Time.Second.self)
             }
             #expect(throws: Time.Conversion.Error.inexact) {
                 try Time.Conversion.offset(HalfSecond.offset(Difference(-3)), to: Time.Second.self)
             }
-            #expect(try Time.Conversion.count(HalfSecond.count(Cardinal(4 as UInt)), to: Time.Second.self).underlying == 2)
+            #expect(try Time.Conversion.count(HalfSecond.count(Cardinal(4)), to: Time.Second.self).underlying == 2)
             #expect(try Time.Conversion.offset(HalfSecond.offset(Difference(-4)), to: Time.Second.self).underlying == -2)
         }
 
         @Test func `count conversion reports overflow at the fixed storage boundary`() throws {
-            let maximum = Cardinal(UInt.max)
+            let maximum = Cardinal.max
             let count = Time.Minute.count(maximum)
             #expect(throws: Time.Conversion.Error.overflow) {
                 try Time.Conversion.count(count, to: Time.Second.self)
@@ -102,7 +102,7 @@ extension `Time conversion Tests` {
 
         @Test(arguments: [Polarity.positive, .negative])
         func `offset conversion preserves both signs and reports storage overflow`(polarity: Polarity) throws {
-            let maximum = Difference(polarity: polarity, magnitude: Difference.Magnitude(Cardinal(UInt.max)))
+            let maximum = Difference(polarity: polarity, magnitude: Difference.Magnitude(Cardinal.max))
             #expect(throws: Time.Conversion.Error.overflow) {
                 try Time.Conversion.offset(Time.Minute.offset(maximum), to: Time.Second.self)
             }
@@ -115,7 +115,7 @@ extension `Time conversion Tests` {
             #expect(converted.value == Rational(Int128.max) * Rational(3))
             #expect(try converted.converted(to: Large.self).value == 3)
             #expect(throws: Time.Conversion.Error.overflow) {
-                try Time.Conversion.count(Large.count(Cardinal(3 as UInt)), to: Time.Second.self)
+                try Time.Conversion.count(Large.count(Cardinal(3)), to: Time.Second.self)
             }
             #expect(throws: Time.Conversion.Error.overflow) {
                 try Time.Conversion.offset(Large.offset(Difference(-3)), to: Time.Second.self)
@@ -140,7 +140,7 @@ extension `Time conversion Tests` {
                 #expect(error == .inexact)
             }
             do throws(Time.Conversion.Error) {
-                _ = try Time.Conversion.count(Time.Hour.count(Cardinal(UInt.max)), to: Time.Second.self)
+                _ = try Time.Conversion.count(Time.Hour.count(Cardinal.max), to: Time.Second.self)
                 Issue.record("The converted count exceeds its fixed storage")
             } catch {
                 requireCheckedError(error)
