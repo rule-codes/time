@@ -1,19 +1,5 @@
 [
   {
-    "place": "Sources/Time Dependency/Dependency.Values.swift timeZone call",
-    "digest": "9791bf4242121c8b-809a0425c5a8456c",
-    "claim": "safe",
-    "reason": "The subscript below stops only when the default of a key reads that same key, or when a key without a live value is read in live mode. Time.Zone.Key states `liveValue`, `testValue` and `previewValue`, and each only makes a Time.Zone.Rule from a closure, without reading any dependency.",
-    "writer": 11698
-  },
-  {
-    "place": "Sources/Time Dependency/Dependency.Values.swift timeZone call",
-    "digest": "ce5528cfb2e871e2-809a0425c5a8456c",
-    "claim": "safe",
-    "reason": "The subscript below stops only when the default of a key reads that same key, or when a key without a live value is read in live mode. Time.Zone.Key states `liveValue`, `testValue` and `previewValue`, and each only makes a Time.Zone.Rule from a closure, without reading any dependency.",
-    "writer": 11698
-  },
-  {
     "place": "Sources/Time Dependency/Time.Zone.Key.swift system unseen",
     "digest": "5b3076f685292fd0-d380292b2ea754a6",
     "claim": "safe",
